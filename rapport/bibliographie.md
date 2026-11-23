@@ -12,6 +12,11 @@ Ajoutez vos références ici, par ordre alphabétique de clé.
 - **[EMBER2024]** R. J. Joyce, G. Miller, P. Roth, R. Zak, E. Zaresky-Williams, H. Anderson,
   E. Raff et J. Holt, « EMBER2024 – A Benchmark Dataset for Holistic Evaluation of Malware
   Classifiers », KDD 2025. arXiv:2506.05074. Code : https://github.com/FutureComputing4AI/EMBER2024
+- **[Friedman2001]** J. H. Friedman, « Greedy Function Approximation: A Gradient Boosting
+  Machine », *Annals of Statistics*, vol. 29, n° 5, p. 1189–1232, 2001.
+- **[LightGBM]** G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye et T.-Y. Liu,
+  « LightGBM: A Highly Efficient Gradient Boosting Decision Tree », *Advances in Neural
+  Information Processing Systems 30 (NIPS 2017)*, p. 3146–3154, 2017.
 - **[permutation-importance]** scikit-learn, « Permutation feature importance ».
   https://scikit-learn.org/stable/modules/permutation_importance.html
 - **[scikit-learn]** F. Pedregosa et al., « Scikit-learn: Machine Learning in Python »,

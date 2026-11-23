@@ -71,25 +71,45 @@ questions. À ajuster dès que la durée officielle est connue.*
 
 ## Partie B : modèles et résultats (5 min)
 
-*À compléter par B, avec ses figures préfixées `B_`.*
+*Rédigé par B (phase 4). Chiffres : `results/metrics.json`, `results/evaluation.json`,
+`results/synthese.json` ; détail dans les sections 4 et 5 du rapport.*
 
-### 9. Méthode
-- Modèles comparés, et pourquoi ce choix.
-- Validation temporelle (dernières semaines du train).
-- Métrique principale : F1 macro (test déséquilibré), et rappel par famille.
+### 9. Choisir le modèle sur les dernières semaines du train, jamais sur le test
+- 6 modèles : un plancher (`Dummy`), 2 forêts aléatoires, 2 HistGradientBoosting, LightGBM.
+- Validation temporelle : apprentissage sur les 85 % les plus anciens, choix sur les 15 % les
+  plus récents ; puis réentraînement sur tout le train et **une seule** mesure sur le test.
+- Métrique principale : **F1 macro** (chaque famille compte autant, test ×1 111 déséquilibré).
+- *Oral* : pourquoi des arbres (échelles très différentes, référence d'EMBER) ; graine fixée.
 
-### 10. Résultats globaux
-- Tableau : F1 macro et exactitude par modèle. Modèle retenu.
+### 10. HistGradientBoosting : F1 macro 0,917 sur le test, 0,966 sans sinowal
+- **Tableau** : F1 macro de validation des 6 modèles (tableau 5.1) : de 0,951 (forêt) à
+  **0,962** (HistGradientBoosting), LightGBM 0,960 ; plancher 0,000.
+- Test : F1 macro **0,917**, exactitude **0,982** ; **0,966** sans sinowal (9 fichiers).
+- Stable : 0,918 ± 0,004 avec 3 autres graines.
+- *Oral* : l'écart validation/test vient presque entièrement de sinowal.
 
-### 11. Familles bien reconnues, familles confondues
-- **Figure** : matrice de confusion normalisée (`B_matrice_confusion.png`).
-- Les confusions principales, et leur lien avec les profils (diapositive 8) et wacatac (diapositive 7).
-- Rappeler que sinowal (9 fichiers) n'est pas interprétable.
+### 11. 97 % des erreurs passent par wacatac, une étiquette générique
+- **Figure** : `B_matrice_confusion.png`.
+- 545 des 561 erreurs concernent wacatac : expiro → wacatac (91), glupteba (65), flystudio (59).
+- wacatac = nom de détection générique, confiance médiane 0,13 (diapositive 7) : une partie de
+  ces « erreurs » est un désaccord d'étiquetage.
+- sinowal : 5 sur 9 reconnus, score non interprétable.
 
-### 12. Robustesse : dans le temps et selon les variantes
-- Score en validation contre score sur le test : effet de la dérive.
-- Variante à étiquettes sûres (A) et variante à 20 familles : ce qui change.
+### 12. Pas de baisse mesurable sur 3 mois ; 100 features suffisent
+- **Figure** : `B_score_par_semaine_robuste.png`. Les creux du F1 par semaine viennent de
+  familles à un ou quelques fichiers ; sur les familles d'au moins 20 fichiers, F1 entre 0,961 et 0,985,
+  pente nulle.
+- Étiquettes sûres seulement (variante A) : **moins bien** (0,807 contre 0,859 pour le modèle de
+  base, sur le même test) : on perd surtout les exemples de wacatac.
+- 100 features : même F1 (0,917), entraînement **16 fois plus court**.
+- Seuil « inconnu » à 0,9 : 97,2 % des fichiers acceptés, 99,1 % de réponses justes (démo).
 - *Transition* : « Mais sur quoi le modèle s'appuie-t-il ? C va le montrer. »
+
+### Réserve B (questions possibles)
+- Tableau complet des 6 modèles avec les durées (tableau 5.1).
+- Tableau 5.3 (précision, rappel, F1 par famille) et `B_f1_selon_effectif_test.png`.
+- `B_rejet_couverture.png` : précision selon la couverture.
+- Pourquoi pas `class_weight` pour HistGradientBoosting (150 fois plus lent, train déjà équilibré).
 
 ---
 

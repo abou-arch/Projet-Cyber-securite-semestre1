@@ -1,0 +1,88 @@
+{
+  "source": "predictions_test_proba.csv",
+  "modele": "hgb_lr0.1_leaves31",
+  "validation_f1_macro": 0.9617942560166851,
+  "test_f1_macro": 0.9172758102628787,
+  "test_f1_macro_sans_petites_familles": 0.966285291826479,
+  "derive": {
+    "min_fichiers_par_famille_et_semaine": 20,
+    "pente_f1_macro_brut": -0.00471,
+    "pente_f1_macro_robuste": 6e-05,
+    "pente_exactitude": -0.00018,
+    "f1_macro_robuste_min": 0.9613,
+    "f1_macro_robuste_max": 0.9849,
+    "semaines_les_plus_basses_brut": [
+      {
+        "semaine": "2024-10-14",
+        "f1_macro": 0.862,
+        "f1_macro_robuste": 0.9655,
+        "familles_rares": "grandoreiro(7) sfone(1)"
+      },
+      {
+        "semaine": "2024-11-25",
+        "f1_macro": 0.8682,
+        "f1_macro_robuste": 0.9771,
+        "familles_rares": "grandoreiro(10) sfone(3) sinowal(1)"
+      },
+      {
+        "semaine": "2024-12-02",
+        "f1_macro": 0.8925,
+        "f1_macro_robuste": 0.9678,
+        "familles_rares": "grandoreiro(1) sfone(6) sinowal(5)"
+      }
+    ],
+    "fichier": "score_par_semaine_robuste.csv",
+    "figure": "B_score_par_semaine_robuste.png"
+  },
+  "figure_f1_selon_effectif_test": "B_f1_selon_effectif_test.png",
+  "erreurs": {
+    "n_test": 30948,
+    "n_erreurs": 561,
+    "erreurs_via_wacatac": 545,
+    "part_erreurs_via_wacatac": 0.9715,
+    "erreurs_predites_wacatac": 370,
+    "erreurs_reelles_wacatac": 175,
+    "proba_max_mediane_justes": 0.9999,
+    "proba_max_mediane_erreurs": 0.9062,
+    "paires_principales": [
+      {
+        "famille_reelle": "expiro",
+        "famille_predite": "wacatac",
+        "n": 91
+      },
+      {
+        "famille_reelle": "glupteba",
+        "famille_predite": "wacatac",
+        "n": 65
+      },
+      {
+        "famille_reelle": "flystudio",
+        "famille_predite": "wacatac",
+        "n": 59
+      },
+      {
+        "famille_reelle": "upatre",
+        "famille_predite": "wacatac",
+        "n": 52
+      },
+      {
+        "famille_reelle": "cosmu",
+        "famille_predite": "wacatac",
+        "n": 50
+      }
+    ]
+  },
+  "sinowal": {
+    "n_test": 9,
+    "predites_comme": {
+      "sinowal": 5,
+      "wacatac": 4
+    },
+    "fichiers_predits_dans_la_famille": {
+      "sinowal": 5,
+      "wacatac": 4,
+      "expiro": 2,
+      "flystudio": 1
+    }
+  }
+}
