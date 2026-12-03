@@ -1,6 +1,6 @@
 # Avancement du projet
 
-*État au 18/11/2026, d'après les branches `Abou`, `Bryce`, `phase3-evaluation`, `Kenneth` et `main`. Cochez les cases
+*État au 24/11/2026, d'après les branches `Abou`, `phase4`, `Bryce`, `phase3-evaluation`, `Kenneth` et `main`. Cochez les cases
 au fil de l'eau (`- [x]`) et mettez la date ci-dessus à jour.*
 
 Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
@@ -9,7 +9,8 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 
 | Branche | Dernier commit | État |
 |---|---|---|
-| `Abou` | 18/11 : démo en ligne (orbite 3D), correction de l'ablation | **branche de référence** : tout le travail commun y est |
+| `Abou` | 19/11 : modèle final refait (`results/`), démo avec le phage en 3D | **branche de référence** : tout le travail commun y est |
+| `phase4` | 23/11 : sections 4 et 5, diapositives 9 à 12 (Bryce, compte `JimmyQuiRit`) | part de `Abou` à jour, s'y ajoute sans conflit ; **à relire par A**, puis à intégrer sur `Abou` |
 | `main` | 26/09 : fichier d'exemple | ne contient rien du travail depuis le 26/09 ; la PR #3 (`Abou` → `main`) attend un relecteur |
 | `phase3-evaluation` | 14/11 : `evaluate.py` (Bryce, compte `JimmyQuiRit`) | intégrée sur `Abou` ; **ne pas la fusionner** (partie d'un `Abou` du 24/10 : 9 conflits, `find_dataset` perdu, `.idea/` commité) |
 | `Bryce` | 09/10 : premier `train.py` | dépassée : remplacée par `phase3-evaluation` |
@@ -25,7 +26,7 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 | 1. Exploration, premiers modèles, outils | ✅ |
 | 2. Variantes, modèle final, importance | ✅ HistGradientBoosting retenu (F1 macro 0,917) ; calcul refait sur `Abou`, dans `results/` |
 | 3. Évaluation détaillée, interprétation | 🔶 calculs faits, dans `results/` (étape `bruit` comprise) ; interprétation et rédaction à faire |
-| 4. Rapport et soutenance | 🔶 sections 1, 2, 3, 8 et diapositives 1 à 8 prêtes ; celles de B et C à rédiger |
+| 4. Rapport et soutenance | 🔶 sections 1, 2, 3, 8 et diapositives 1 à 8 prêtes ; sections 4, 5 et diapositives 9 à 12 rédigées par B (`phase4`, à relire) ; celles de C à rédiger |
 | 5. Interface web de démonstration | 🔶 `docs/data/demo.json` réexporté avec le modèle final ; reste à publier |
 
 ### Chiffres du calcul complet (`results/`, 18/11)
@@ -63,8 +64,8 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
 - [x] Trame des diapositives (18 diapositives, minutage)
 - [x] PR #3 ouverte (`Abou` → `main`)
 - [x] Relecture et intégration sur `Abou` : B (`train.py`, puis `phase3-evaluation` le 17/11) et C (branche `Kenneth`)
-- [x] Interface web : application Streamlit locale (4 pages) et démo en ligne sur GitHub Pages, avec une
-      orbite en 3D (voir « Interface web » plus bas)
+- [x] Interface web : application Streamlit locale (4 pages) et démo en ligne sur GitHub Pages, avec un
+      fond en 3D (voir « Interface web » plus bas)
 - [x] Relecture du calcul complet de Kenneth (17/11) : chiffres repris ci-dessus, correction de
       l'ablation intégrée sur `Abou` le 18/11
 
@@ -105,13 +106,17 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       (variante `Win32_top10_conf05` absente de sa machine)
 
 ### Reste à faire
-- [ ] Étape `bruit` : lancer `python -m scripts.evaluate` sur une machine qui a la variante
-      `Win32_top10_conf05` (celle de A), ou la préparer sur la sienne
+- [x] Étape `bruit` : lancée sur la machine de A le 19/11 (variante `conf05` : F1 macro 0,807 sur
+      son test, 0,691 sur le test complet ; `results/evaluation.json`)
 - [ ] Entraîner sur la variante `Win32_top20` (20 familles) : ce qui change
-- [ ] Interpréter : dérive (−0,005 par semaine), confusions vers wacatac (avec C), stabilité,
-      modèle réduit (100 features suffisent), et proposer le seuil de rejet de la démo (0,9 ?)
-- [ ] Rédiger les sections 4 (méthodologie) et 5 (résultats) ; diapositives 9 à 12, dans la présentation
-      commune (même style que les diapositives 1 à 8)
+- [x] Interpréter : dérive (nulle sur les familles d'au moins 20 fichiers par semaine), 97 % des
+      erreurs via wacatac, stabilité, modèle réduit (100 features suffisent) ; seuil de rejet proposé
+      pour la démo : 0,9 (`phase4`, section 5.7)
+- [x] Rédiger les sections 4 (méthodologie) et 5 (résultats) ; diapositives 9 à 12 dans
+      `rapport/diapositives.md` ; notes pour la section 7 dans `rapport/apports_B_discussion.md`
+      (branche `phase4`, 23/11, à relire par A)
+- [ ] Reporter les diapositives 9 à 12 dans la présentation commune (même style que les diapositives 1 à 8)
+- [ ] Section 5.5 : calculer la variante à 20 familles (commande donnée dans la section)
 
 ## Rôle C : importance des features et interprétation
 
@@ -127,8 +132,8 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       catégorielles non recalés) ; corrigé sur `Abou` le 18/11, avec un test
 
 ### Reste à faire
-- [ ] Refaire `python -m scripts.importance --ablation` sur `Abou` (figures `C_` dans la nouvelle
-      palette ; voir « Prochaines actions », étape 2)
+- [x] Refaire `python -m scripts.importance --ablation` sur `Abou` (19/11, figures `C_` dans la nouvelle
+      palette) ; l'ablation reprend le calcul de Kenneth, car elle manque de mémoire sur la machine de A
 - [ ] Confirmer les noms : `python -m scripts.hash_lookup noms imports_library_hash003 imports_library_hash218`
       (probablement `mfc42.dll` pour cosmu et `mpr.dll` pour sfone)
 - [ ] Remplir les cellules « À compléter » du notebook 04 (groupes, features, familles, confusions vers
@@ -136,7 +141,8 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       et sfone ; très peu pour cosmu), `imports` pour sfone et grandoreiro, `datadirectories`
       presque seulement pour grandoreiro
 - [ ] Relier les indices aux descriptions publiques des familles (Malpedia, éditeurs), sans télécharger d'échantillon
-- [ ] Transmettre à B : groupes et features utiles pour un modèle réduit
+- [x] Transmettre à B : groupes et features utiles pour un modèle réduit (`results/importances*.csv`,
+      lus par l'étape `reduit` : 100 features donnent le même F1 macro)
 - [ ] Rédiger la section 6 (importance) et la section 7 (discussion, avec B) ; diapositives 13 à 15, dans
       la présentation commune
 
@@ -197,8 +203,8 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 - [x] `python -m scripts.export_demo` (forêt du premier calcul), `docs/data/demo.json` poussé et
       GitHub Pages activé (branche `Abou`, dossier `/docs`)
 - [x] Animations proches de la page de référence (apparitions, compteurs, curseur, sections qui
-      s'estompent) et orbite en 3D (Three.js, WebGL), avec un repli en 2D
-- [ ] Réexporter `docs/data/demo.json` avec le modèle final (HistGradientBoosting), puis le pousser
+      s'estompent) ; fond en 3D (Three.js, 19/11) : un phage aspiré par un siphon puis lâché sur un circuit
+- [x] Réexporter `docs/data/demo.json` avec le modèle final (HistGradientBoosting), puis le pousser (19/11)
 - [ ] Après la fusion de la PR #3 : faire servir GitHub Pages depuis `main` (facultatif)
 - [ ] Scénario de démo pour la soutenance (2 minutes) : un fichier bien classé, une confusion
       vers wacatac, un fichier à faible confiance ; diapositive « Démo » dans `rapport/diapositives.md`
@@ -210,7 +216,7 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 
 1. **Tous** : `git checkout Abou` puis `git pull` ; `python -m pip install -r requirements.txt`.
    Ne plus travailler sur `Bryce`, `phase3-evaluation` ni `Kenneth` : tout est sur `Abou`.
-2. **A** (qui a la variante `conf05`), ou Kenneth : refaire le calcul final sur `Abou` à jour et
+2. ✅ *Fait le 19/11.* **A** (qui a la variante `conf05`), ou Kenneth : refaire le calcul final sur `Abou` à jour et
    comparer aux chiffres du 17/11 (F1 macro 0,917) :
    `python -m scripts.train` (≈ 10 min), `python -m scripts.importance --ablation` (≈ 30 min),
    `python -m scripts.evaluate`, puis `python -m scripts.export_demo` ; pousser `results/` et
