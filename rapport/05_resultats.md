@@ -186,16 +186,94 @@ une pondération des familles pourrait réduire l'écart, sans changer la conclu
 
 ## 5.5 Variante : 20 familles
 
-*Non calculé à ce jour.* Le jeu `Win32_top20` est préparé (section 2.2, tableau 2.3), mais le
-modèle n'y a pas encore été entraîné. Commande, sur une machine qui a ce jeu :
+Même protocole que la référence, sur le jeu `Win32_top20` (section 2.2, tableau 2.3), préparé
+le 4 décembre 2026 : 162 778 fichiers en train (dont 24 417 de validation, les 15 % les plus
+récents) et 39 513 en test. Commande :
 
 ```bash
 python -m scripts.train --dataset C:\ember2024\processed\Win32_top20 --results-dir results/top20 --model models/top20.joblib
 ```
 
-Les 10 premières familles ont les mêmes fichiers et les mêmes indices `y` que la référence : la
-comparaison de leurs F1 dans `results/top20/metrics.json` et dans le tableau 5.3 montrera l'effet
-des 10 familles ajoutées.
+Les 10 premières familles ont les mêmes fichiers, les mêmes effectifs de test et les mêmes
+indices `y` que la référence. Les 10 familles ajoutées comptent de 4 632 à 8 987 fichiers en
+train. Chiffres : `results/top20/metrics.json` et `results/top20/predictions_test.csv`.
+
+**Tableau – Comparaison des modèles sur la validation temporelle du jeu à 20 familles
+(24 417 fichiers).** Durée : apprentissage sur 138 361 fichiers.
+
+| Modèle | F1 macro | Exactitude | Exactitude équilibrée | Durée |
+|---|---:|---:|---:|---:|
+| `dummy` | 0,000 | 0,000 | 0,050 | < 1 s |
+| `rf_200_depth20` | 0,943 | 0,949 | 0,942 | 73 s |
+| `rf_300_depth_none` | 0,948 | 0,953 | 0,946 | 118 s |
+| `hgb_lr0.1_leaves31` | 0,955 | 0,959 | 0,954 | 482 s |
+| **`hgb_lr0.05_leaves63`** | **0,956** | **0,961** | **0,954** | 715 s |
+| `lightgbm` (43 arbres) | 0,954 | 0,959 | 0,954 | 178 s |
+
+**Modèle retenu : `hgb_lr0.05_leaves63`** (taux d'apprentissage 0,05, 63 feuilles, régularisation
+L2 de 1), meilleur F1 macro de validation, devant `hgb_lr0.1_leaves31` de 0,001 seulement. Sur
+les 10 familles, c'était l'inverse. Les trois *gradient boosting* se tiennent entre 0,954 et
+0,956.
+
+**Tableau – Modèle retenu, réentraîné sur les 162 778 fichiers du train, évalué une seule fois
+sur le test (39 513 fichiers).**
+
+| Mesure | Valeur |
+|---|---:|
+| F1 macro | **0,911** |
+| F1 macro sans sinowal (familles d'au moins 30 fichiers du test) | **0,943** |
+| Exactitude | 0,965 |
+| Exactitude équilibrée | 0,914 |
+| Fichiers mal classés | 1 370 sur 39 513 (3,5 %) |
+| Temps d'entraînement (162 778 fichiers) | 1 072 s |
+
+Le F1 macro du test (0,911) reste proche de la référence (0,917), pour le double de familles.
+Sans sinowal, l'écart est plus net : 0,943 contre 0,966. L'exactitude passe de 0,982 à 0,965 :
+le test compte 8 565 fichiers des 10 familles ajoutées, et chaque erreur a davantage de
+familles où se ranger.
+
+**Effet sur les 10 familles de la référence.** Le F1 macro de ces dix familles, avec le modèle
+à 20 classes, tombe à 0,892 (0,959 sans sinowal), contre 0,917 et 0,966 dans le tableau 5.2.
+Presque toute la perte porte sur wacatac (0,956 → 0,907) et, sur neuf fichiers seulement,
+sinowal (0,476 → 0,296). flystudio perd 0,019 et cosmu 0,007 ; les autres bougent de moins
+de deux points, et sfone gagne 0,016 sur 66 fichiers.
+
+| Famille | F1 référence (tableau 5.3) | F1 à 20 familles | Écart |
+|---|---:|---:|---:|
+| berbew | 0,998 | 0,998 | 0,000 |
+| cosmu | 0,994 | 0,987 | −0,007 |
+| wacatac | 0,956 | 0,907 | −0,050 |
+| sfone | 0,961 | 0,977 | +0,016 |
+| upatre | 0,987 | 0,989 | +0,002 |
+| grandoreiro | 0,909 | 0,900 | −0,009 |
+| glupteba | 0,969 | 0,970 | +0,001 |
+| expiro | 0,982 | 0,979 | −0,003 |
+| sinowal | 0,476 | 0,296 | −0,180 |
+| flystudio | 0,941 | 0,922 | −0,019 |
+
+**Tableau – Précision, rappel et F1 des 10 familles ajoutées sur le test.**
+
+| Famille | Fichiers du test | Précision | Rappel | F1 |
+|---|---:|---:|---:|---:|
+| tempedreve | 414 | 1,000 | 0,998 | 0,999 |
+| virut | 2 132 | 0,939 | 0,938 | 0,939 |
+| barys | 227 | 0,769 | 0,617 | 0,685 |
+| floxif | 2 754 | 0,985 | 0,982 | 0,984 |
+| emdup | 291 | 0,986 | 0,993 | 0,990 |
+| blackmoon | 620 | 0,959 | 0,905 | 0,931 |
+| ekstak | 1 013 | 0,955 | 0,969 | 0,962 |
+| urelas | 300 | 0,997 | 0,973 | 0,985 |
+| ipamor | 626 | 0,774 | 0,893 | 0,829 |
+| shipshape | 188 | 0,989 | 1,000 | 0,995 |
+
+Leur F1 macro est de 0,930. Huit familles sur dix dépassent 0,93. Les deux faibles sont barys
+(0,685, 227 fichiers du test) et ipamor (0,829, 626 fichiers).
+
+**wacatac reste le principal point de passage des erreurs, mais moins exclusivement.** Sur les
+1 370 erreurs, **1 163 (85 %)** concernent wacatac : 682 fichiers d'autres familles rangés dans
+wacatac, et 481 wacatac rangés ailleurs, contre 97 % sur les 10 familles. Les paires les plus
+fréquentes sont wacatac et ipamor (221 erreurs) et wacatac et virut (167). 499 erreurs restent
+entre les 10 familles d'origine ; 871 impliquent au moins une des 10 familles ajoutées.
 
 ## 5.6 Un modèle réduit suffit
 
@@ -266,3 +344,4 @@ Le seuil n'a pas été testé sur de tels fichiers.
 | Stabilité | F1 macro 0,918 ± 0,004 selon la graine |
 | Modèle réduit | 100 features : même F1, entraînement 16 fois plus court |
 | Rejet « inconnu » | seuil 0,9 : 97,2 % des fichiers acceptés, 99,1 % de réponses justes |
+| Variante 20 familles | modèle `hgb_lr0.05_leaves63` ; F1 macro 0,911 sur le test (0,943 sans sinowal) ; wacatac perd 0,050 de F1 ; barys et ipamor les plus faibles des familles ajoutées |

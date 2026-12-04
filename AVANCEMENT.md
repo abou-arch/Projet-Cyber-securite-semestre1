@@ -116,7 +116,7 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       `rapport/diapositives.md` ; notes pour la section 7 dans `rapport/apports_B_discussion.md`
       (branche `phase4`, 23/11, à relire par A)
 - [ ] Reporter les diapositives 9 à 12 dans la présentation commune (même style que les diapositives 1 à 8)
-- [ ] Section 5.5 : calculer la variante à 20 familles (commande donnée dans la section)
+- [x] Section 5.5 : calculer la variante à 20 familles (`phase4`, 04/12 : `hgb_lr0.05_leaves63`, F1 macro 0,911 sur le test, `results/top20/`)
 
 ## Rôle C : importance des features et interprétation
 
