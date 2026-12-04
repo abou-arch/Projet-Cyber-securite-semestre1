@@ -108,14 +108,14 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
 ### Reste à faire
 - [x] Étape `bruit` : lancée sur la machine de A le 19/11 (variante `conf05` : F1 macro 0,807 sur
       son test, 0,691 sur le test complet ; `results/evaluation.json`)
-- [ ] Entraîner sur la variante `Win32_top20` (20 familles) : ce qui change
+- [x] Entraîner sur la variante `Win32_top20` (20 familles) : ce qui change (`phase4`, 04/12 : `hgb_lr0.05_leaves63`, F1 macro 0,911 sur le test, section 5.5, `results/top20/`)
 - [x] Interpréter : dérive (nulle sur les familles d'au moins 20 fichiers par semaine), 97 % des
       erreurs via wacatac, stabilité, modèle réduit (100 features suffisent) ; seuil de rejet proposé
       pour la démo : 0,9 (`phase4`, section 5.7)
 - [x] Rédiger les sections 4 (méthodologie) et 5 (résultats) ; diapositives 9 à 12 dans
       `rapport/diapositives.md` ; notes pour la section 7 dans `rapport/apports_B_discussion.md`
       (branche `phase4`, 23/11, à relire par A)
-- [ ] Reporter les diapositives 9 à 12 dans la présentation commune (même style que les diapositives 1 à 8)
+- [x] Reporter les diapositives 9 à 12 dans la présentation commune (même style que les diapositives 1 à 8) (dans le deck commun du 30/11, 18 diapositives)
 - [x] Section 5.5 : calculer la variante à 20 familles (`phase4`, 04/12 : `hgb_lr0.05_leaves63`, F1 macro 0,911 sur le test, `results/top20/`)
 
 ## Rôle C : importance des features et interprétation
