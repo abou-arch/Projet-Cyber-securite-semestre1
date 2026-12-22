@@ -19,7 +19,10 @@ def test_export_writes_a_small_self_contained_file(project, tmp_path):  # noqa: 
         assert sample["famille"] in FAMILIES
         assert len(sample["explication"]) in (0, 4)
     assert len(data["inconnues"]) == 32  # fichiers Win32 de l'exemple, familles hors des 10
-    assert [item["famille"] for item in data["celebres"]] == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
+    known = [item["famille"] for item in data["celebres"] if item["connue"]]
+    assert known == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
+    outside = [item["famille"] for item in data["celebres"] if not item["connue"]]
+    assert "wannacry" in outside and not set(outside) & set(FAMILIES)
     for item in data["celebres"]:
         assert len(item["sha256"]) == export_demo.HASH_PREFIX and item["resume"]
         assert len(item["proba"]) == len(FAMILIES) and item["statique"]["sections"] > 0

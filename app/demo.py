@@ -249,7 +249,7 @@ def page_feature_lines(res, threshold):
                                 type=["jsonl", "json", "txt"])
     pasted = st.text_area("… ou lignes JSON collées ici", height=100)
     left, right = st.columns(2)
-    if left.button("Malwares célèbres : Glupteba, Upatre, Sinowal, Expiro, Berbew", type="primary"):
+    if left.button("Malwares célèbres : WannaCry, Emotet, Zeus, LockBit, Glupteba…", type="primary"):
         st.session_state.use_example = "celebres"
     if right.button("Utiliser l'exemple : 44 vraies lignes d'EMBER2024, de familles hors des 10"):
         st.session_state.use_example = "exemple"
@@ -269,7 +269,12 @@ def page_feature_lines(res, threshold):
         st.warning(f"{len(errors)} ligne(s) ignorée(s) : " + " ; ".join(errors[:3]))
     table = pd.DataFrame([core.describe_row(row, i) for i, row in enumerate(rows, 1)])
     st.dataframe(table, hide_index=True, use_container_width=True, height=min(300, 40 + 35 * len(table)))
-    number = st.number_input("Ligne à analyser", 1, len(rows), 1)
+    if all(isinstance(r.get("demo"), dict) for r in rows):
+        names = [f"{r['demo'].get('nom', '?')}" + ("" if r["demo"].get("connue", True) else " (hors des 10)")
+                 for r in rows]
+        number = names.index(st.selectbox("Malware à analyser", names)) + 1
+    else:
+        number = st.number_input("Ligne à analyser", 1, len(rows), 1)
     row = rows[number - 1]
     story = row.get("demo")
     if isinstance(story, dict):

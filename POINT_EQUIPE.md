@@ -21,14 +21,19 @@ python -m pip install -r requirements.txt
 - **La partie de Kenneth est rédigée.** [Section 6](rapport/06_importance.md) du rapport et
   diapositives 13 à 15 de [la trame](rapport/diapositives.md), écrites à partir de son calcul du
   17/11. Kenneth, relis-les : c'est ton travail, il faut que tu puisses le défendre à l'oral.
-- **Cinq malwares célèbres pour la démo.** Glupteba, Upatre, Sinowal, Expiro et Berbew : un vrai
-  fichier du test pour chacun, dans `tests/data/celebres_ember2024.jsonl`. Ce sont seulement des
-  features, aucun exécutable. Un bouton les charge dans la démo Streamlit (page « Analyser une
+- **Quinze malwares célèbres pour la démo**, dans `tests/data/celebres_ember2024.jsonl` : un vrai
+  fichier du test pour chacun, seulement ses features, aucun exécutable.
+  - 5 familles que le modèle connaît : Glupteba, Upatre, Sinowal, Expiro, Berbew. Il les
+    reconnaît toutes.
+  - 10 familles très connues qu'il n'a jamais apprises : WannaCry, Petya, Emotet, Zeus, TrickBot,
+    Conficker, Mydoom, LockBit, REvil, Ryuk. Il répond **wacatac** pour les dix (l'étiquette
+    fourre-tout), sûr de lui pour neuf ; seul Mydoom passe sous le seuil « inconnue ». C'est
+    l'exemple parfait de la limite du monde fermé, à garder pour l'oral. Un bouton les charge dans la démo Streamlit (page « Analyser une
   ligne de features ») et dans la page statique (section « Démo »). On y voit leurs données
   statiques : taille, entropie, sections, imports, date écrite dans l'en-tête, détections.
   Le modèle reconnaît les cinq.
 - **Le PowerPoint de soutenance est en anglais.** [rapport/soutenance_EN.pptx](rapport/soutenance_EN.pptx),
-  13 diapositives avec les notes d'oral. Il s'ouvre dans PowerPoint (F5 pour présenter). Pour le
+  14 diapositives avec les notes d'oral. Il s'ouvre dans PowerPoint (F5 pour présenter). Pour le
   reconstruire après un changement de résultats : README § 6.8.
 - **Un test qui échouait sur le PC d'Abou** (le dossier `C:\ember2024` le faisait réussir à tort)
   ne dépend plus de la machine.
@@ -51,8 +56,9 @@ python -m pip install -r requirements.txt
 | 1 à 4 | question, données, deux problèmes corrigés | Abou |
 | 5 à 8 | méthode, résultats, erreurs, stabilité dans le temps | Bryce |
 | 9 et 10 | ce que regarde le modèle, un indice par famille | Kenneth |
-| 11 | démo des malwares célèbres | Abou (Bryce aux commandes) |
-| 12 et 13 | limites et conclusion | tous |
+| 11 | démo : 5 malwares célèbres que le modèle reconnaît | Abou (Bryce aux commandes) |
+| 12 | démo : WannaCry, Emotet, LockBit… que le modèle n'a jamais vus | Abou |
+| 13 et 14 | limites et conclusion | tous |
 
 ## Scénario de démo (2 minutes)
 
@@ -61,9 +67,13 @@ python -m pip install -r requirements.txt
    header. Le modèle répond glupteba, surtout à cause de sa taille de pile.
 3. Cliquer sur **Berbew** : son deuxième indice est la chaîne « password », logique pour une porte
    dérobée qui vole des mots de passe.
-4. Cliquer sur « Tirer un fichier » avec la famille wacatac, pour montrer une hésitation.
+4. Dans « Très connus, mais hors des 10 familles », cliquer sur **WannaCry** : le modèle répond
+   wacatac à 96 %. Il ne connaît pas WannaCry et range ce qu'il ne connaît pas dans l'étiquette
+   fourre-tout.
+5. Cliquer sur **Mydoom** : sous le seuil, la démo répond « inconnue ». C'est ce qu'on voudrait
+   pour tous.
 
-Si la page ne charge pas le jour J, la diapositive 11 montre les mêmes résultats.
+Si la page ne charge pas le jour J, les diapositives 11 et 12 montrent les mêmes résultats.
 
 ## Ce qu'il reste à faire
 

@@ -103,6 +103,7 @@ def export(res, per_family=20, top=8, seed=0):
                 "date": (datetime.fromtimestamp(date, tz=timezone.utc).strftime("%Y-%m-%d")
                          if isinstance(date, (int, float)) else "?"),
                 "famille": row.get("family"),
+                "connue": bool(story.get("connue", row.get("family") in families)),
                 "confiance": row.get("family_confidence"),
                 "proba": _round(p),
                 "statique": core.static_summary(row),

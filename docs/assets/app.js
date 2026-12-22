@@ -108,10 +108,17 @@ function renderSample(sample) {
   for (const node of [pred, prob, truth]) { node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
   pred.textContent = d.unknown ? "inconnue ?" : data.familles[d.index];
   prob.textContent = fr(d.p, 2);
+  const outside = !data.familles.includes(sample.famille);
   truth.textContent = sample.famille;
   const right = !d.unknown && data.familles[d.index] === sample.famille;
-  tag.className = `tag ${d.unknown ? "unknown" : right ? "ok" : "ko"}`;
-  tag.textContent = d.unknown ? `hésite : ${data.familles[d.index]} ?` : right ? "juste ✓" : "faux ✗";
+  if (outside) {
+    // Famille que le modèle n'a jamais apprise : la bonne réponse est « inconnue ».
+    tag.className = `tag ${d.unknown ? "ok" : "ko"}`;
+    tag.textContent = d.unknown ? "hors des 10, signalée inconnue ✓" : "hors des 10 : réponse forcément fausse ✗";
+  } else {
+    tag.className = `tag ${d.unknown ? "unknown" : right ? "ok" : "ko"}`;
+    tag.textContent = d.unknown ? `hésite : ${data.familles[d.index]} ?` : right ? "juste ✓" : "faux ✗";
+  }
 
   const bars = $("proba-bars"); bars.replaceChildren();
   const order = sample.proba.map((p, k) => [p, k]).sort((a, b) => b[0] - a[0]);
@@ -159,13 +166,17 @@ function renderFamous(item) {
 
 function setupFamous(data) {
   const box = $("famous-controls");
-  if (!data.celebres || !data.celebres.length) { box.classList.add("hidden"); return; }
-  for (const item of data.celebres) {
+  const unknownBox = $("famous-unknown-controls");
+  const items = data.celebres || [];
+  const known = items.filter((i) => i.connue !== false), outside = items.filter((i) => i.connue === false);
+  if (!known.length) box.classList.add("hidden");
+  if (!outside.length) unknownBox.classList.add("hidden");
+  for (const item of items) {
     const button = el("button", "button ghost", item.nom.split(" (")[0]);
     button.dataset.name = item.nom;
     button.title = item.resume || "";
     button.addEventListener("click", () => renderFamous(item));
-    box.append(button);
+    (item.connue === false ? unknownBox : box).append(button);
   }
 }
 

@@ -49,7 +49,9 @@ def test_example_lines_are_read():
 
 def test_famous_lines_and_their_static_data():
     rows, errors = core.read_feature_lines(core.FAMOUS.read_bytes())
-    assert not errors and [r["family"] for r in rows] == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
+    assert not errors
+    assert [r["family"] for r in rows if r["demo"]["connue"]] == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
+    assert {"wannacry", "emotet", "zeus", "lockbit"} <= {r["family"] for r in rows if not r["demo"]["connue"]}
     assert all(r["demo"]["nom"] and r["demo"]["resume"] for r in rows)
     summary = core.static_summary(rows[0])  # glupteba : 16 sections, pas de Rich header
     assert summary["sections"] == 16 and summary["Rich header"] == "non"

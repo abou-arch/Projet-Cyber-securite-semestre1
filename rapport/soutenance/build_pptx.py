@@ -35,7 +35,7 @@ VIOLET = RGBColor(0x7B, 0x5B, 0xC4)
 GOLD = RGBColor(0xC9, 0xA2, 0x27)
 WHITE = RGBColor(0xFD, 0xFD, 0xFB)
 HEAD = BODY = "Calibri"
-TOTAL = 13
+TOTAL = 14
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -321,7 +321,7 @@ famous_text = {"glupteba": "botnet that Google disrupted in 2021", "upatre": "do
                "(Dyre, GameOver Zeus)", "sinowal": "banking trojan hidden in the boot sector",
                "expiro": "virus that infects other programs", "berbew": "backdoor that steals passwords"}
 rows = []
-for item in demo.get("celebres", []):
+for item in [i for i in demo.get("celebres", []) if i.get("connue", True)]:
     k = max(range(len(item["proba"])), key=lambda j: item["proba"][j])
     p = item["proba"][k]
     rows.append((item["nom"].split(" (")[0], famous_text.get(item["famille"], ""),
@@ -338,7 +338,42 @@ notes(s, "Now a short demo. We picked one real sample from five well-known famil
          "weighed most. All five are recognised. Glupteba is a nice example: its header claims it was compiled in "
          "1971, a fake date, and it has 16 sections and no Rich header, which is exactly the profile the model uses.")
 
-# 12. Limits
+# 12. Famous malware the model has never seen
+unknown_text = {"wannacry": "2017 ransomware worm, 200,000 PCs in 150 countries",
+                "petya": "ransomware; its NotPetya variant cost about $10 billion",
+                "emotet": "banking trojan turned malware distributor",
+                "zeus": "the most copied banking trojan", "trickbot": "banking botnet that led to Ryuk",
+                "conficker": "2008 worm, about 10 million PCs", "mydoom": "2004 e-mail worm",
+                "lockbit": "ransomware-as-a-service, taken down in 2024",
+                "revil": "ransomware behind the Kaseya attack", "ryuk": "ransomware aimed at hospitals"}
+threshold = 0.9
+outside = [i for i in demo.get("celebres", []) if i.get("connue") is False]
+rows, flagged = [], 0
+for item in outside:
+    k = max(range(len(item["proba"])), key=lambda j: item["proba"][j])
+    p = item["proba"][k]
+    flagged += p < threshold
+    answer = (f"unknown ({demo['familles'][k]}? {100 * p:.0f}%)" if p < threshold
+              else f"{demo['familles'][k]}, {100 * p:.0f}%")
+    rows.append((item["nom"].split(" (")[0], unknown_text.get(item["famille"], ""), answer))
+s = new_slide(LIGHT)
+title(s, "Famous malware the model has never seen", eyebrow="Live demo")
+table(s, 0.7, 1.75, 11.9, 4.2, ("Malware", "Known for", "Model's answer (0.9 threshold)"), rows, (2.2, 6.0, 3.7),
+      size=14)
+as_wacatac = sum(demo["familles"][max(range(len(i["proba"])), key=lambda j: i["proba"][j])] == "wacatac"
+                 for i in outside)
+takeaway(s, 0.7, 6.05, 11.9, f"None of them is in our 10 families. Its best guess is wacatac, the catch-all label, for "
+         f"{as_wacatac} of {len(rows)}, and it flags only {flagged} as unknown.")
+footer(s, n)
+notes(s, "These are some of the most famous malware families ever: WannaCry, Emotet, Zeus, LockBit, and more. "
+         "They are all in EMBER2024, but not in the 10 families our model learned, so it cannot name them. "
+         "The right answer is: I don't know. When the highest probability is below 0.9, the demo says "
+         f"unknown family. Here it does that for only {flagged} of the {len(rows)} files. For the others it "
+         "answers wacatac, with high confidence. That makes sense: wacatac is the vague name antivirus tools "
+         "give to all sorts of malware, so the model learned it as 'any other malware'. It is the main limit of "
+         "a closed-world classifier, and the reason a real tool needs a true unknown option.")
+
+# 13. Limits
 s = new_slide(LIGHT)
 title(s, "What our model cannot do", eyebrow="Limits")
 card(s, 0.7, 2.0, 3.8, 2.4, "Unknown families", "It only knows 10 families. A file from another family gets one "
@@ -353,7 +388,7 @@ notes(s, "Our model has limits. It only knows ten families, so a file from any o
          "header fields, an attacker who edits them could fool it. On the ethics side, we never handled real malware: "
          "the whole project works on features extracted by EMBER2024.")
 
-# 13. Conclusion
+# 14. Conclusion
 s = new_slide(DARK)
 title(s, "What we learned", color=LIGHT, eyebrow="Conclusion", eyebrow_color=SOFT)
 text(s, 0.7, 2.1, 11.9, 3.0, [

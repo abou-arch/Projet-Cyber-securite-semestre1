@@ -450,7 +450,7 @@ statistiques d'usage (`.streamlit/config.toml`). Elle a quatre pages :
 | Page | Ce qu'elle montre |
 |---|---|
 | Tester un fichier du test | un fichier tiré au hasard (ou par son empreinte) : famille prédite, vraie famille, probabilités, et les 10 features qui ont le plus pesé (SHAP, avec leurs vrais noms) |
-| Analyser une ligne de features | des lignes JSON EMBER2024 déposées ou collées, avec leurs données statiques (taille, sections, imports, date de l'en-tête…). Deux boutons : **Malwares célèbres** (5 vrais fichiers du test, voir § 6.8) et l'exemple `tests/data/exemple_ember2024.jsonl` (44 vraies lignes de familles hors des 10) |
+| Analyser une ligne de features | des lignes JSON EMBER2024 déposées ou collées, avec leurs données statiques (taille, sections, imports, date de l'en-tête…). Deux boutons : **Malwares célèbres** (15 vrais fichiers du test, dont WannaCry, Emotet et LockBit, voir § 6.8) et l'exemple `tests/data/exemple_ember2024.jsonl` (44 vraies lignes de familles hors des 10) |
 | Résultats du modèle | scores de `results/metrics.json` et figures `A_`, `B_`, `C_` |
 | Famille inconnue ? | effet du seuil « inconnue » sur le test, et sur les familles jamais vues de l'exemple |
 
@@ -479,7 +479,7 @@ Le fichier contient :
   les features qui ont le plus pesé (SHAP) ;
 - la courbe du seuil « famille inconnue » ;
 - les 32 fichiers de familles jamais vues de l'exemple ;
-- les 5 malwares célèbres (§ 6.8), avec leurs données statiques : un bouton par malware dans la
+- les 15 malwares célèbres (§ 6.8), avec leurs données statiques : un bouton par malware dans la
   section « Démo » de la page ;
 - les scores et l'importance des groupes.
 
@@ -514,22 +514,31 @@ animations »).
 
 ### 6.8 Malwares célèbres et présentation de soutenance
 
-**Cinq malwares célèbres pour la démo.** `tests/data/celebres_ember2024.jsonl` contient les
-lignes de features EMBER2024 de cinq vrais fichiers du test, un par famille connue du grand
-public : Glupteba, Upatre, Sinowal (Torpig), Expiro et Berbew. Pour chaque famille, le script
-garde le fichier bien classé dont l'étiquette est la plus sûre, et ajoute un court texte
-(`demo`) qui dit ce qui l'a rendue célèbre. **Ce sont des features, pas des exécutables** : rien
-n'est téléchargé ni exécuté.
+**Quinze malwares célèbres pour la démo.** `tests/data/celebres_ember2024.jsonl` contient les
+lignes de features EMBER2024 de 15 vrais fichiers du test, chacun avec un court texte (`demo`)
+qui dit ce qui a rendu sa famille célèbre :
+
+- **5 familles parmi les 10 du modèle** : Glupteba, Upatre, Sinowal (Torpig), Expiro et Berbew
+  (le fichier bien classé dont l'étiquette est la plus sûre). Le modèle les reconnaît toutes.
+- **10 familles très connues hors des 10** : WannaCry, Petya, Emotet, Zeus, TrickBot, Conficker,
+  Mydoom, LockBit, REvil et Ryuk (le fichier dont l'étiquette est la plus sûre ; pour Ryuk, un seul
+  fichier dans le test, confiance 0,34). Le modèle ne peut pas les nommer : il répond wacatac,
+  l'étiquette fourre-tout, pour les dix, avec une probabilité d'au moins 0,9 pour neuf d'entre
+  elles. Seul Mydoom (0,79) passe sous le seuil « inconnue ». C'est la limite du monde fermé.
+
+**Ce sont des features, pas des exécutables** : rien n'est téléchargé ni exécuté.
 
 ```bash
-python -m scripts.celebres          # -> tests/data/celebres_ember2024.jsonl (46 Ko)
+python -m scripts.celebres          # -> tests/data/celebres_ember2024.jsonl (122 Ko, parcourt
+                                    #    l'archive du test : quelques minutes)
 python -m scripts.export_demo       # les ajoute à docs/data/demo.json
 ```
 
 Les deux démos les chargent d'un clic : le bouton « Malwares célèbres » de l'interface
-Streamlit (page « Analyser une ligne de features ») et les cinq boutons de la page statique.
+Streamlit (page « Analyser une ligne de features », puis le choix du malware par son nom) et les
+deux rangées de boutons de la page statique (connus du modèle / hors des 10).
 
-**Présentation en anglais.** `rapport/soutenance_EN.pptx` (13 diapositives, notes d'oral
+**Présentation en anglais.** `rapport/soutenance_EN.pptx` (14 diapositives, notes d'oral
 comprises) se reconstruit à partir des résultats :
 
 ```bash

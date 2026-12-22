@@ -26,7 +26,7 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 | 1. Exploration, premiers modèles, outils | ✅ |
 | 2. Variantes, modèle final, importance | ✅ HistGradientBoosting retenu (F1 macro 0,917) ; calcul refait sur `Abou`, dans `results/` |
 | 3. Évaluation détaillée, interprétation | ✅ calculs dans `results/` ; interprétation dans les sections 5 (B) et 6 (C) |
-| 4. Rapport et soutenance | 🔶 sections 1 à 6 et 8 rédigées ; PowerPoint anglais `rapport/soutenance_EN.pptx` (13 diapositives) ; restent les sections 7 et 9, la relecture et la répétition |
+| 4. Rapport et soutenance | 🔶 sections 1 à 6 et 8 rédigées ; PowerPoint anglais `rapport/soutenance_EN.pptx` (14 diapositives) ; restent les sections 7 et 9, la relecture et la répétition |
 | 5. Interface web de démonstration | ✅ démo locale et page statique, avec 5 malwares célèbres (boutons) ; reste à servir GitHub Pages depuis `main` |
 
 ### Chiffres du calcul complet (`results/`, 18/11)
@@ -207,8 +207,9 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 - [x] Animations proches de la page de référence (apparitions, compteurs, curseur, sections qui
       s'estompent) ; fond en 3D (Three.js, 19/11) : un phage aspiré par un siphon puis lâché sur un circuit
 - [x] Réexporter `docs/data/demo.json` avec le modèle final (HistGradientBoosting), puis le pousser (19/11)
-- [x] 5 malwares célèbres (Glupteba, Upatre, Sinowal, Expiro, Berbew) : `scripts/celebres.py`, bouton dans les
-      deux démos, diapositive 11 du PowerPoint (22/12)
+- [x] 15 malwares célèbres : 5 connus du modèle (Glupteba, Upatre, Sinowal, Expiro, Berbew) et 10 hors des 10
+      (WannaCry, Petya, Emotet, Zeus, TrickBot, Conficker, Mydoom, LockBit, REvil, Ryuk : tous classés wacatac) ;
+      `scripts/celebres.py`, boutons dans les deux démos, diapositives 11 et 12 du PowerPoint (22/12)
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages, facultatif)
 - [ ] Scénario de démo pour la soutenance (2 minutes) : un fichier bien classé, une confusion
       vers wacatac, un fichier à faible confiance ; diapositive « Démo » dans `rapport/diapositives.md`
