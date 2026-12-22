@@ -52,6 +52,9 @@ def test_famous_lines_and_their_static_data():
     assert not errors
     assert [r["family"] for r in rows if r["demo"]["connue"]] == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
     assert {"wannacry", "emotet", "zeus", "lockbit"} <= {r["family"] for r in rows if not r["demo"]["connue"]}
+    hesitant = [r["family"] for r in rows if r["demo"].get("hesitant")]
+    assert hesitant == ["emotet", "zeus", "sality", "ramnit", "redline"]
+    assert len({r["demo"]["nom"] for r in rows}) == len(rows) == 20  # la démo choisit par nom
     assert all(r["demo"]["nom"] and r["demo"]["resume"] for r in rows)
     summary = core.static_summary(rows[0])  # glupteba : 16 sections, pas de Rich header
     assert summary["sections"] == 16 and summary["Rich header"] == "non"

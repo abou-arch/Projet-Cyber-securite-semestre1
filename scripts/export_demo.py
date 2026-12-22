@@ -104,6 +104,7 @@ def export(res, per_family=20, top=8, seed=0):
                          if isinstance(date, (int, float)) else "?"),
                 "famille": row.get("family"),
                 "connue": bool(story.get("connue", row.get("family") in families)),
+                "hesitant": bool(story.get("hesitant")),
                 "confiance": row.get("family_confidence"),
                 "proba": _round(p),
                 "statique": core.static_summary(row),

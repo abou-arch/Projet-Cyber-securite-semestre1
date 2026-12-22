@@ -21,14 +21,17 @@ python -m pip install -r requirements.txt
 - **La partie de Kenneth est rédigée.** [Section 6](rapport/06_importance.md) du rapport et
   diapositives 13 à 15 de [la trame](rapport/diapositives.md), écrites à partir de son calcul du
   17/11. Kenneth, relis-les : c'est ton travail, il faut que tu puisses le défendre à l'oral.
-- **Quinze malwares célèbres pour la démo**, dans `tests/data/celebres_ember2024.jsonl` : un vrai
+- **Vingt fichiers de malwares célèbres pour la démo**, dans `tests/data/celebres_ember2024.jsonl` : un vrai
   fichier du test pour chacun, seulement ses features, aucun exécutable.
   - 5 familles que le modèle connaît : Glupteba, Upatre, Sinowal, Expiro, Berbew. Il les
     reconnaît toutes.
   - 10 familles très connues qu'il n'a jamais apprises : WannaCry, Petya, Emotet, Zeus, TrickBot,
     Conficker, Mydoom, LockBit, REvil, Ryuk. Il répond **wacatac** pour les dix (l'étiquette
-    fourre-tout), sûr de lui pour neuf ; seul Mydoom passe sous le seuil « inconnue ». C'est
-    l'exemple parfait de la limite du monde fermé, à garder pour l'oral. Un bouton les charge dans la démo Streamlit (page « Analyser une
+    fourre-tout), avec au moins 0,9 pour neuf. Au seuil par défaut (0,5), aucun n'est
+    signalé « inconnu ». C'est l'exemple parfait de la limite du monde fermé, à garder pour l'oral.
+  - 5 fichiers que le modèle signale vraiment « inconnus » : Emotet, Zeus, Sality, Ramnit, RedLine.
+    Ils sont choisis pour l'exemple : seulement 46 fichiers sur 13 243 (0,35 %) de familles célèbres
+    passent sous 0,5. À dire si on nous pose la question. Un bouton les charge dans la démo Streamlit (page « Analyser une
   ligne de features ») et dans la page statique (section « Démo »). On y voit leurs données
   statiques : taille, entropie, sections, imports, date écrite dans l'en-tête, détections.
   Le modèle reconnaît les cinq.
@@ -70,8 +73,8 @@ python -m pip install -r requirements.txt
 4. Dans « Très connus, mais hors des 10 familles », cliquer sur **WannaCry** : le modèle répond
    wacatac à 96 %. Il ne connaît pas WannaCry et range ce qu'il ne connaît pas dans l'étiquette
    fourre-tout.
-5. Cliquer sur **Mydoom** : sous le seuil, la démo répond « inconnue ». C'est ce qu'on voudrait
-   pour tous.
+5. Dans la rangée « signalés inconnue », cliquer sur **Emotet** : probabilité 0,41, sous le seuil
+   de 0,5, la démo répond « inconnue ? ». C'est ce qu'on voudrait pour tous, mais c'est rare.
 
 Si la page ne charge pas le jour J, les diapositives 11 et 12 montrent les mêmes résultats.
 

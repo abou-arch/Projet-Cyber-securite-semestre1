@@ -207,8 +207,9 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 - [x] Animations proches de la page de référence (apparitions, compteurs, curseur, sections qui
       s'estompent) ; fond en 3D (Three.js, 19/11) : un phage aspiré par un siphon puis lâché sur un circuit
 - [x] Réexporter `docs/data/demo.json` avec le modèle final (HistGradientBoosting), puis le pousser (19/11)
-- [x] 15 malwares célèbres : 5 connus du modèle (Glupteba, Upatre, Sinowal, Expiro, Berbew) et 10 hors des 10
-      (WannaCry, Petya, Emotet, Zeus, TrickBot, Conficker, Mydoom, LockBit, REvil, Ryuk : tous classés wacatac) ;
+- [x] 20 fichiers de malwares célèbres : 5 connus du modèle (Glupteba, Upatre, Sinowal, Expiro, Berbew) et 10 hors des 10
+      (WannaCry, Petya, Emotet, Zeus, TrickBot, Conficker, Mydoom, LockBit, REvil, Ryuk : tous classés wacatac) et 5 signalés
+      « inconnus » au seuil 0,5 (Emotet, Zeus, Sality, Ramnit, RedLine ; `scripts/hesitants.py`) ;
       `scripts/celebres.py`, boutons dans les deux démos, diapositives 11 et 12 du PowerPoint (22/12)
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages, facultatif)
 - [ ] Scénario de démo pour la soutenance (2 minutes) : un fichier bien classé, une confusion

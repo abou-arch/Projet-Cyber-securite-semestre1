@@ -168,15 +168,17 @@ function setupFamous(data) {
   const box = $("famous-controls");
   const unknownBox = $("famous-unknown-controls");
   const items = data.celebres || [];
-  const known = items.filter((i) => i.connue !== false), outside = items.filter((i) => i.connue === false);
+  const known = items.filter((i) => i.connue !== false), outside = items.filter((i) => i.connue === false && !i.hesitant);
   if (!known.length) box.classList.add("hidden");
   if (!outside.length) unknownBox.classList.add("hidden");
+  const hesitantBox = $("famous-hesitant-controls");
+  if (!items.some((i) => i.hesitant)) hesitantBox.classList.add("hidden");
   for (const item of items) {
     const button = el("button", "button ghost", item.nom.split(" (")[0]);
     button.dataset.name = item.nom;
     button.title = item.resume || "";
     button.addEventListener("click", () => renderFamous(item));
-    (item.connue === false ? unknownBox : box).append(button);
+    (item.hesitant ? hesitantBox : item.connue === false ? unknownBox : box).append(button);
   }
 }
 

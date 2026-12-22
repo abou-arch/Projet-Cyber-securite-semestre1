@@ -8,7 +8,10 @@ figure dans l'archive EMBER2024 :
 - dix familles très connues **hors des 10** (WannaCry, Petya, Emotet, Zeus, TrickBot, Conficker,
   Mydoom, LockBit, REvil, Ryuk) : le fichier dont l'étiquette est la plus sûre. Le modèle ne les a
   jamais vues ; elles montrent la limite du « monde fermé » et l'intérêt du seuil « inconnue ».
-  Trouver ces fichiers demande de parcourir l'archive du test (environ 11 Go, quelques minutes).
+  Trouver ces fichiers demande de parcourir l'archive du test (environ 11 Go, quelques minutes) ;
+- cinq fichiers de familles célèbres que le modèle signale **vraiment** comme « inconnus »
+  (probabilité maximale sous 0,5), choisis pour cela dans ``results/hesitants.csv``. Ils sont
+  rares : voir ``results/hesitants_par_famille.csv`` (scripts.hesitants).
  Le résultat, ``tests/data/celebres_ember2024.jsonl``,
 ne contient que des features : aucun exécutable, rien qui puisse s'exécuter.
 
@@ -18,6 +21,7 @@ Les deux démos le chargent d'un clic : le bouton « Malwares célèbres » de l
 Usage, depuis la racine du projet (après ``python -m scripts.train``) :
 
     python -m scripts.celebres            # -> tests/data/celebres_ember2024.jsonl
+    python -m scripts.celebres --seulement-hesitants   # ne refait que le dernier groupe (rapide)
 """
 from __future__ import annotations
 
@@ -137,6 +141,49 @@ FAMOUS_UNKNOWN = {
 }
 
 
+# Familles dont on montre un fichier signalé « inconnu » (le nom doit rester unique dans la démo).
+HESITANT = {
+    "emotet": {**FAMOUS_UNKNOWN["emotet"], "nom": "Emotet (fichier signalé inconnu)"},
+    "zeus": {**FAMOUS_UNKNOWN["zeus"], "nom": "Zeus (fichier signalé inconnu)"},
+    "sality": {
+        "nom": "Sality",
+        "periode": "depuis 2003",
+        "resume": "Virus qui infecte les programmes .exe et relie les machines touchées dans un "
+                  "botnet pair-à-pair, sans serveur central.",
+    },
+    "ramnit": {
+        "nom": "Ramnit",
+        "periode": "depuis 2010",
+        "resume": "Ver devenu cheval de Troie bancaire ; Europol a démantelé en février 2015 son "
+                  "botnet, qui avait touché environ 3 millions de machines.",
+    },
+    "redline": {
+        "nom": "RedLine",
+        "periode": "depuis 2020",
+        "resume": "Voleur de mots de passe et de portefeuilles de cryptomonnaie, vendu par abonnement ; "
+                  "visé par l'opération Magnus en octobre 2024.",
+    },
+}
+
+
+def hesitant_lines(raw_dir, table):
+    """Pour chaque famille de HESITANT, la ligne sous le seuil dont l'étiquette est la plus sûre."""
+    lines = []
+    for family, story in HESITANT.items():
+        found = table[table.family == family].sort_values(["conf", "p"], ascending=[False, True])
+        if found.empty:
+            raise SystemExit(f"Aucun fichier de {family} dans results/hesitants.csv.")
+        row = found.iloc[0]
+        record = raw_line(raw_dir, "Win32_test.zip", row.member, int(row.line))
+        if record.get("sha256") != row.sha256:
+            raise SystemExit(f"Ligne inattendue pour {family} ({row.sha256[:12]}).")
+        record["demo"] = {**story, "connue": False, "hesitant": True}
+        lines.append(json.dumps(record, separators=(",", ":")))
+        print(f"{family:<10} {row.sha256[:12]}  confiance de l'étiquette {row.conf:.2f}  "
+              f"probabilité {row.p:.2f} ({row.pred}) : signalé inconnu")
+    return lines
+
+
 def _scan_member(task):
     """Dans un fichier JSONL de l'archive, la ligne la plus sûre de chaque famille recherchée."""
     from malware_family.prepare import _open_lines, _read_metadata
@@ -191,6 +238,11 @@ def raw_line(raw_dir, archive, member, line_no):
     raise SystemExit(f"{archive}/{member} : ligne {line_no} introuvable")
 
 
+def write_lines(out, lines):
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{len(lines)} lignes -> {out} ({out.stat().st_size / 1e3:.0f} Ko)")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m scripts.celebres", description=__doc__.splitlines()[0])
     parser.add_argument("--dataset", type=Path, help="jeu préparé (défaut : find_dataset())")
@@ -200,10 +252,18 @@ def main(argv=None):
     parser.add_argument("--jobs", type=int, default=4, help="processus pour parcourir l'archive du test")
     parser.add_argument("--sans-inconnues", action="store_true",
                         help="seulement les 5 familles connues du modèle (pas de parcours de l'archive)")
+    parser.add_argument("--seulement-hesitants", action="store_true",
+                        help="garde les autres lignes du fichier et ne refait que les fichiers signalés inconnus")
     args = parser.parse_args(argv)
 
     dataset = args.dataset or find_dataset()
     raw_dir = args.raw or dataset.parent.parent / "raw"
+    hesitants = pd.read_csv(ROOT / "results" / "hesitants.csv")
+    if args.seulement_hesitants:
+        kept = [line for line in args.out.read_text(encoding="utf-8").splitlines()
+                if line.strip() and not json.loads(line)["demo"].get("hesitant")]
+        write_lines(args.out, kept + hesitant_lines(raw_dir, hesitants))
+        return
     meta = pd.read_csv(dataset / "meta_test.csv")
     predictions = pd.read_csv(args.predictions, dtype={"sha256": str})
     if list(predictions.sha256) != list(meta.sha256):
@@ -233,8 +293,8 @@ def main(argv=None):
             record["demo"] = {**FAMOUS_UNKNOWN[family], "connue": False}
             lines.append(json.dumps(record, separators=(",", ":")))
             print(f"{family:<10} {sha256[:12]}  confiance de l'étiquette {score:.2f}  (hors des 10)")
-    args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(lines)} lignes -> {args.out} ({args.out.stat().st_size / 1e3:.0f} Ko)")
+        lines += hesitant_lines(raw_dir, hesitants)
+    write_lines(args.out, lines)
 
 
 if __name__ == "__main__":

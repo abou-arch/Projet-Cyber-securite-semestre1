@@ -22,6 +22,7 @@ def test_export_writes_a_small_self_contained_file(project, tmp_path):  # noqa: 
     known = [item["famille"] for item in data["celebres"] if item["connue"]]
     assert known == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
     outside = [item["famille"] for item in data["celebres"] if not item["connue"]]
+    assert sum(item["hesitant"] for item in data["celebres"]) == 5
     assert "wannacry" in outside and not set(outside) & set(FAMILIES)
     for item in data["celebres"]:
         assert len(item["sha256"]) == export_demo.HASH_PREFIX and item["resume"]

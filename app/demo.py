@@ -270,8 +270,8 @@ def page_feature_lines(res, threshold):
     table = pd.DataFrame([core.describe_row(row, i) for i, row in enumerate(rows, 1)])
     st.dataframe(table, hide_index=True, use_container_width=True, height=min(300, 40 + 35 * len(table)))
     if all(isinstance(r.get("demo"), dict) for r in rows):
-        names = [f"{r['demo'].get('nom', '?')}" + ("" if r["demo"].get("connue", True) else " (hors des 10)")
-                 for r in rows]
+        names = [r["demo"].get("nom", "?") + ("" if r["demo"].get("connue", True) else " · hors des 10")
+                 + (" · le modèle hésite" if r["demo"].get("hesitant") else "") for r in rows]
         number = names.index(st.selectbox("Malware à analyser", names)) + 1
     else:
         number = st.number_input("Ligne à analyser", 1, len(rows), 1)

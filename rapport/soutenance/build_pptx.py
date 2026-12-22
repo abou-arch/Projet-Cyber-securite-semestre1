@@ -347,7 +347,7 @@ unknown_text = {"wannacry": "2017 ransomware worm, 200,000 PCs in 150 countries"
                 "lockbit": "ransomware-as-a-service, taken down in 2024",
                 "revil": "ransomware behind the Kaseya attack", "ryuk": "ransomware aimed at hospitals"}
 threshold = 0.9
-outside = [i for i in demo.get("celebres", []) if i.get("connue") is False]
+outside = [i for i in demo.get("celebres", []) if i.get("connue") is False and not i.get("hesitant")]
 rows, flagged = [], 0
 for item in outside:
     k = max(range(len(item["proba"])), key=lambda j: item["proba"][j])
@@ -367,11 +367,13 @@ takeaway(s, 0.7, 6.05, 11.9, f"None of them is in our 10 families. Its best gues
 footer(s, n)
 notes(s, "These are some of the most famous malware families ever: WannaCry, Emotet, Zeus, LockBit, and more. "
          "They are all in EMBER2024, but not in the 10 families our model learned, so it cannot name them. "
-         "The right answer is: I don't know. When the highest probability is below 0.9, the demo says "
-         f"unknown family. Here it does that for only {flagged} of the {len(rows)} files. For the others it "
-         "answers wacatac, with high confidence. That makes sense: wacatac is the vague name antivirus tools "
-         "give to all sorts of malware, so the model learned it as 'any other malware'. It is the main limit of "
-         "a closed-world classifier, and the reason a real tool needs a true unknown option.")
+         "The right answer is: I don't know. We can ask the model to say unknown when its highest probability "
+         f"is under a threshold. Even with a strict one, 0.9, only {flagged} of these {len(rows)} files is flagged. "
+         "For the others it answers wacatac, with high confidence. That makes sense: wacatac is the vague name "
+         "antivirus tools give to all sorts of malware, so the model learned it as 'any other malware'. "
+         "In the demo the default threshold is 0.5. The last row of buttons shows five files that do fall "
+         "under it, such as an Emotet sample at 0.41. We picked them on purpose, and they are rare: 46 files "
+         "out of 13,243 from famous families. A real tool would need a better way to say unknown.")
 
 # 13. Limits
 s = new_slide(LIGHT)
