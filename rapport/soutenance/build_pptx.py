@@ -302,17 +302,18 @@ notes(s, "To see what the model relies on, Kenneth shuffled one group of feature
 s = new_slide(ALT)
 title(s, "Each family is recognised by a different clue", eyebrow="What the model looks at")
 table(s, 0.7, 2.0, 11.9, 3.4, ("Family", "Main clue", "Share of the decision"),
-      [("berbew, glupteba", "the file header", "64% and 63%"),
-       ("sfone", "the functions it imports", "86%"),
-       ("grandoreiro", "its data directories", "45%"),
-       ("cosmu, flystudio", "imports and compiler details", "70% and 39%")], (3.6, 5.3, 3.0))
+      [("berbew, glupteba", "the file header", "97% and 66%"),
+       ("sfone", "the functions it imports", "82%"),
+       ("grandoreiro", "its data directories", "49%"),
+       ("cosmu, flystudio", "imports and compiler details", "72% and 42%")], (3.6, 5.3, 3.0))
 takeaway(s, 0.7, 5.75, 11.9, "These clues match the differences we saw between families when we explored the data.")
 footer(s, n)
 notes(s, "Kenneth also used SHAP, a method that splits each decision of the model into the part due to each feature. "
          "Added up per family, it shows that the model uses a different clue for each one. berbew and glupteba are "
          "recognised mostly by their header. sfone almost only by the functions it imports. grandoreiro, a tiny "
-         "program with no imports, by its data directories. One detail we like: berbew steals passwords, and its "
-         "second clue is the word password found inside the file. The errors make sense too: glupteba files usually "
+         "program with no imports, by its data directories. One thing to keep in mind: the model recognises how a "
+         "file was built, its linker version for berbew for example, and it does not see what the file does. "
+         "The errors make sense too: glupteba files usually "
          "reserve a 16 MB stack, and the 65 glupteba files classed as wacatac have an ordinary 1 MB stack.")
 
 # 11. Famous malware demo

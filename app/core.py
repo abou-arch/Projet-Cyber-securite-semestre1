@@ -126,8 +126,8 @@ def rejection_table(proba_max, correct, thresholds=None):
 class Explainer:
     """Contributions SHAP d'un fichier à la décision « famille k ».
 
-    LightGBM les calcule lui-même ; pour une forêt ou HistGradientBoosting, il faut le paquet
-    ``shap`` (créé une seule fois, puis réutilisé). ``available`` est faux si rien ne marche."""
+    LightGBM les calcule lui-même, ``malware_family.tree_shap`` s'occupe de HistGradientBoosting ;
+    pour une forêt, il faut le paquet ``shap`` (créé une seule fois, puis réutilisé). ``available`` est faux si rien ne marche."""
 
     def __init__(self, model):
         self.model = model
@@ -135,7 +135,7 @@ class Explainer:
         self.error = None
 
     def _shap_values(self, X, k):
-        if hasattr(self.model, "booster_"):
+        if hasattr(self.model, "booster_") or hasattr(self.model, "_predictors"):
             return shap_for_class(self.model, X, k)
         if self._tree is None:
             import shap  # ImportError géré par contributions()

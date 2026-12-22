@@ -426,7 +426,8 @@ Le script mesure sur le test, avec le F1 macro :
 - SHAP par famille, l'analyse de Kenneth : sur quels groupes et quelles features le modèle
   s'appuie pour reconnaître chaque famille (200 fichiers par famille, `--shap-per-family`).
 
-SHAP est exact et rapide pour LightGBM. Pour une forêt, il faut le paquet `shap`
+SHAP est exact et rapide pour LightGBM et HistGradientBoosting (`malware_family/tree_shap.py` ;
+`--seulement-shap` ne refait que cette partie, en une minute). Pour une forêt, il faut le paquet `shap`
 (`python -m pip install shap`), et le calcul est lent : commence par `--shap-per-family 20`.
 
 Il vérifie aussi que le modèle donne les mêmes prédictions que `results/predictions_test.csv`.
@@ -460,7 +461,7 @@ identifiants. Le seuil « famille inconnue » se règle dans la barre latérale.
 
 Les variables `EMBER_DATASET`, `EMBER_MODEL` et `EMBER_RESULTS` désignent un autre jeu, un
 autre modèle ou un autre dossier de résultats (par exemple une variante). L'explication SHAP
-d'une forêt aléatoire ou d'un HistGradientBoosting demande le paquet `shap` (dans
+d'une forêt aléatoire demande le paquet `shap` (dans
 `requirements.txt`) ; LightGBM la calcule lui-même.
 
 ### 6.7 Démo en ligne (GitHub Pages)
@@ -553,6 +554,19 @@ comprises) se reconstruit à partir des résultats :
 python rapport/soutenance/figures_en.py     # 3 figures en anglais (jeu préparé nécessaire)
 python rapport/soutenance/build_pptx.py     # -> rapport/soutenance_EN.pptx (python-pptx)
 ```
+
+### 6.9 Extension Chrome
+
+[extension/](extension/README.md) montre la démo dans un panneau latéral de Chrome. Le modèle y
+tourne en JavaScript, sans serveur. Installation : `chrome://extensions`, mode développeur,
+« Charger l'extension non empaquetée », dossier `extension/`. Après un nouvel entraînement :
+
+```bash
+python -m scripts.export_extension
+```
+
+La version 2 (analyser un `.exe`) demande un détecteur sain / malveillant : voir
+[DETECTEUR.md](DETECTEUR.md).
 
 ## 7. Sécurité
 

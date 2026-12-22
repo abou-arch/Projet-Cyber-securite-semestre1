@@ -1,7 +1,7 @@
 # Point d'équipe du 22/12
 
 Tout le travail est maintenant sur `main` : la branche `Abou`, la branche `phase4` de Bryce et
-les ajouts du jour. Les 76 tests passent. La liste détaillée des cases reste dans
+les ajouts du jour. Les 83 tests passent. La liste détaillée des cases reste dans
 [AVANCEMENT.md](AVANCEMENT.md).
 
 ## Pour repartir sur la même base
@@ -38,6 +38,13 @@ python -m pip install -r requirements.txt
 - **Le PowerPoint de soutenance est en anglais.** [rapport/soutenance_EN.pptx](rapport/soutenance_EN.pptx),
   14 diapositives avec les notes d'oral. Il s'ouvre dans PowerPoint (F5 pour présenter). Pour le
   reconstruire après un changement de résultats : README § 6.8.
+- **Une erreur corrigée dans les explications SHAP.** Le paquet `shap` décalait les colonnes de notre
+  modèle : les features affichées n'étaient pas toujours les bonnes. L'indice « password » de Berbew
+  était faux, **ne le dites pas à l'oral**. La section 6.4, la figure 6.4, la diapositive 10 et la
+  démo sont refaites. Les scores, la permutation et l'ablation ne changent pas.
+- **Une extension Chrome** ([extension/](extension/README.md)) : la même démo dans un panneau du
+  navigateur, sans connexion. La suite, et ce que Bryce et Kenneth doivent entraîner, est dans
+  [DETECTEUR.md](DETECTEUR.md).
 - **Un test qui échouait sur le PC d'Abou** (le dossier `C:\ember2024` le faisait réussir à tort)
   ne dépend plus de la machine.
 
@@ -68,29 +75,33 @@ python -m pip install -r requirements.txt
 1. Ouvrir la page de démo, section « Démo ».
 2. Cliquer sur **Glupteba** : l'en-tête dit 1971 (une fausse date), 16 sections, pas de Rich
    header. Le modèle répond glupteba, surtout à cause de sa taille de pile.
-3. Cliquer sur **Berbew** : son deuxième indice est la chaîne « password », logique pour une porte
-   dérobée qui vole des mots de passe.
+3. Cliquer sur **Berbew** : le modèle décide presque seulement sur l'en-tête (97 %), surtout la version
+   de l'éditeur de liens. Il reconnaît la fabrication du fichier, pas son comportement.
 4. Dans « Très connus, mais hors des 10 familles », cliquer sur **WannaCry** : le modèle répond
    wacatac à 96 %. Il ne connaît pas WannaCry et range ce qu'il ne connaît pas dans l'étiquette
    fourre-tout.
 5. Dans la rangée « signalés inconnue », cliquer sur **Emotet** : probabilité 0,41, sous le seuil
    de 0,5, la démo répond « inconnue ? ». C'est ce qu'on voudrait pour tous, mais c'est rare.
 
-Si la page ne charge pas le jour J, les diapositives 11 et 12 montrent les mêmes résultats.
+Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et les diapositives 11 et 12 montrent les mêmes résultats.
 
 ## Ce qu'il reste à faire
 
 **Abou**
+- [ ] Préparer le jeu sain / malveillant et l'extraction des features en JavaScript ([DETECTEUR.md](DETECTEUR.md))
 - [ ] Compléter « [Program], [defense date] » sur la diapositive 1 (dans `rapport/soutenance/build_pptx.py`)
 - [ ] Section 9 (conclusion) et assemblage du rapport
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages)
 
 **Bryce**
+- [ ] Entraîner le détecteur sain / malveillant ([DETECTEUR.md](DETECTEUR.md)), quand Abou aura préparé les données
 - [ ] Relire la section 6 de Kenneth (relecture croisée)
 - [ ] Section 7 (discussion) avec Kenneth, à partir de `rapport/apports_B_discussion.md`
 - [ ] Préparer l'oral des diapositives 5 à 8 avec les notes du PowerPoint
 
 **Kenneth**
+- [ ] Mesurer ce que coûte le retrait des features difficiles à porter ([DETECTEUR.md](DETECTEUR.md))
+- [ ] Relire la section 6.4 et la diapositive 10 après la correction SHAP
 - [ ] Relire la section 6 et les diapositives 13 à 15, corriger ce qui ne te convient pas
 - [ ] Remplir les cellules « À compléter » du notebook 04
 - [ ] Préparer l'oral des diapositives 9 et 10

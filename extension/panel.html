@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMBER Familles</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>EMBER Familles</h1>
+    <p>À quelle famille de malware ce fichier ressemble-t-il ?</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="samples-title">
+      <h2 id="samples-title">Malwares célèbres</h2>
+      <div id="samples"></div>
+    </section>
+
+    <section aria-labelledby="file-title">
+      <h2 id="file-title">Vos features</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".jsonl,.json,.txt">
+        <span><strong>Choisir un fichier .jsonl</strong> ou le déposer ici</span>
+        <small>Des features au format EMBER2024, jamais un programme.</small>
+      </label>
+      <label class="row hidden" id="line-row">Ligne <select id="line"></select></label>
+    </section>
+
+    <p id="message" class="message hidden" role="alert"></p>
+
+    <section id="result" class="hidden" aria-live="polite">
+      <div class="verdict">
+        <p id="name" class="name"></p>
+        <p id="story" class="muted"></p>
+        <p class="label">Réponse du modèle</p>
+        <p id="answer" class="answer"></p>
+        <p id="check" class="check"></p>
+      </div>
+      <label class="threshold">Seuil « inconnue » <output id="threshold-value"></output>
+        <input type="range" id="threshold" min="0" max="1" step="0.05"></label>
+
+      <h2>Familles les plus probables</h2>
+      <div id="bars" class="bars"></div>
+      <h2>Ce qui a le plus pesé</h2>
+      <div id="shap" class="bars"></div>
+      <p class="muted small">Bleu : pousse vers cette famille. Or : en éloigne (valeurs SHAP).</p>
+      <h2>Données statiques</h2>
+      <dl id="static"></dl>
+    </section>
+  </main>
+
+  <footer>Outil pédagogique, <strong>pas un antivirus</strong> : le modèle ne connaît que 10 familles et ne sait pas
+    reconnaître un fichier sain. Aucune donnée ne quitte cet ordinateur.</footer>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

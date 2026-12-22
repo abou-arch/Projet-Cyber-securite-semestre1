@@ -57,6 +57,7 @@ from malware_family.dataset import find_dataset, load_dataset
 from malware_family.ember_features import FEATURE_GROUPS
 from malware_family.figures import (ACCENT, CHARCOAL, CM, FIGURES_DIR, FULL_WIDTH, NEUTRAL, SECOND,
                                     new_figure, palette, save_figure, text_color_on)
+from malware_family.tree_shap import hgb_shap_values
 from scripts.hash_lookup import load_index, readable_name
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -243,8 +244,9 @@ def ablation(model, data, groups, n_estimators=None):
 def shap_for_class(model, X, k):
     """Contributions SHAP (n, F) de chaque feature au score de la classe ``k``.
 
-    LightGBM les calcule lui-même, exactement (``pred_contrib`` : TreeSHAP, en log-odds). Pour un
-    autre modèle d'arbres (forêt), on passe par le paquet ``shap`` (en probabilité). Renvoie None
+    LightGBM les calcule lui-même, exactement (``pred_contrib`` : TreeSHAP, en log-odds). Pour
+    HistGradientBoosting, ``malware_family.tree_shap`` (le paquet ``shap`` se trompe de colonnes
+    quand le modèle a des features catégorielles). Pour une forêt, on passe par le paquet ``shap`` (en probabilité). Renvoie None
     si ``shap`` n'est pas installé."""
     position = list(model.classes_).index(k)
     n_features = X.shape[1]
@@ -254,6 +256,8 @@ def shap_for_class(model, X, k):
             return contrib[:, :n_features] * (1 if position == 1 else -1)
         start = position * (n_features + 1)
         return contrib[:, start:start + n_features]
+    if hasattr(model, "_predictors"):
+        return hgb_shap_values(model, X, k)
     try:
         import shap
     except ImportError:
@@ -443,6 +447,8 @@ def main(argv=None):
                         help="réentraîne le modèle avec un seul groupe, puis sans un groupe (long)")
     parser.add_argument("--ablation-trees", type=int,
                         help="nombre d'arbres pour l'ablation (défaut : celui du modèle)")
+    parser.add_argument("--seulement-shap", action="store_true",
+                        help="ne refait que les deux tableaux SHAP et leur figure (moins d'une minute)")
     parser.add_argument("--shap-per-family", type=int, default=200,
                         help="fichiers du test par famille pour SHAP (défaut : 200 ; 0 : pas de SHAP). "
                              "Pour une forêt, SHAP est lent : commencer par 50")
@@ -468,6 +474,16 @@ def main(argv=None):
         index = None
         print(f"Pas d'index des noms hachés dans {path} : les colonnes …_hashNN gardent leur numéro.\n"
               f"  Pour les noms réels : python -m scripts.hash_lookup index {path}")
+
+    if args.seulement_shap:
+        y, families = data.y_test, data.families
+        top, shares = shap_by_family(model, data.X_test, y, data.feature_names, families, args.shap_per_family,
+                                     index=index, random_state=args.random_state)
+        top.to_csv(args.results_dir / "shap_top_par_famille.csv", index=False)
+        shares.round(2).to_csv(args.results_dir / "shap_groupes_par_famille.csv")
+        counts = dict(zip(families, np.bincount(y, minlength=len(families)).tolist()))
+        print(plot_shap_groups(shares, counts, args.figures_dir))
+        return
 
     start = time.perf_counter()
     rows = np.arange(len(data.y_test))

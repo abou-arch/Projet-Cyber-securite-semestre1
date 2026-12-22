@@ -140,8 +140,11 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       wacatac) ; pistes du calcul : `header` compte pour presque toutes les familles (surtout glupteba, berbew
       et sfone ; très peu pour cosmu), `imports` pour sfone et grandoreiro, `datadirectories`
       presque seulement pour grandoreiro
-- [x] Relier les indices aux descriptions publiques des familles (section 6.4 ; berbew vole des mots de passe et
-      la chaîne « password » est son 2e indice)
+- [x] Relier les indices aux descriptions publiques des familles (section 6.4)
+- [x] Calcul SHAP corrigé (22/12) : le paquet `shap` décalait les colonnes ; l'indice « password » de berbew
+      était une erreur. Section 6.4, figure C et diapositive 10 refaites : **à relire par Kenneth**
+- [x] Extension Chrome, version 1 (`extension/`) : modèle et SHAP en JavaScript, identiques au Python
+- [ ] Extension, version 2 : données (Abou), détecteur (Bryce), choix des features (Kenneth), voir `DETECTEUR.md`
 - [x] Transmettre à B : groupes et features utiles pour un modèle réduit (`results/importances*.csv`,
       lus par l'étape `reduit` : 100 features donnent le même F1 macro)
 - [x] Section 6 (importance) rédigée d'après le calcul de Kenneth, et diapositives 13 à 15

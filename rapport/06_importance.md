@@ -24,7 +24,10 @@ Nous mesurons l'importance de trois façons, qui répondent à des questions dif
 - **SHAP, par famille** [shap]. Pour 200 fichiers de test par famille (moins si la famille en a
   moins), SHAP répartit la décision du modèle entre les features. En additionnant les valeurs
   absolues par groupe, on obtient la part de la décision qui revient à chaque groupe, pour chaque
-  famille.
+  famille. Nous calculons ces valeurs nous-mêmes (`malware_family/tree_shap.py`) : scikit-learn
+  place les colonnes catégorielles en tête avant d'entraîner ses arbres, ce que le paquet `shap`
+  ignore, et ses résultats étaient attribués à de mauvaises colonnes. Avec notre calcul, la somme
+  des valeurs redonne le score du modèle à 10⁻¹⁴ près.
 
 Les colonnes hachées (`imports_library_hash051`…) sont nommées avec `scripts/hash_lookup.py`,
 qui retrouve les vrais noms (DLL, fonctions, sections) tombés dans chaque case (section 3.3).
@@ -109,16 +112,16 @@ utilisée, pour chaque famille (test).**
 
 | Famille | Groupe principal | Part | Feature la plus utilisée |
 |---|---|---:|---|
-| berbew | header | 64 % | version mineure de l'éditeur de liens ; puis `strings_pattern_password` |
-| glupteba | header | 63 % | taille de pile réservée (51 % à elle seule) |
+| berbew | header | 97 % | version mineure de l'éditeur de liens (72 % à elle seule), puis version majeure du système visé (24 %) |
+| glupteba | header | 66 % | taille de pile réservée (54 % à elle seule) |
 | sinowal | header | 48 % | somme de contrôle de l'en-tête |
-| sfone | imports | 86 % | `imports_library_hash218` (mpr.dll…) et `imports_function_hash0680` (ws2_32.dll:gethostbyaddr…) |
-| cosmu | imports | 48 % | `imports_library_hash003` (mfc42.dll…), puis le Rich header (22 %) |
-| grandoreiro | datadirectories | 45 % | taille de la table d'imports différés (`DELAY_IMPORT`) |
+| sfone | imports | 82 % | `imports_library_hash218` (mpr.dll…) et `imports_function_hash0680` (ws2_32.dll:gethostbyaddr…) |
+| cosmu | imports | 44 % | `imports_library_hash003` (mfc42.dll…), puis le Rich header (28 %) |
+| grandoreiro | datadirectories | 49 % | taille de la table d'imports différés (`DELAY_IMPORT`) |
 | expiro | section | 30 % | somme de contrôle ; taille des sections `.reloc` |
-| upatre | byteentropy | 21 % | entropie de l'overlay (données ajoutées en fin de fichier) |
-| flystudio | imports | 20 % | Rich header (`richheader_hash07`, 19 %) |
-| wacatac | réparti | 17 % au plus | aucune feature au-dessus de 5 % |
+| upatre | byteentropy | 35 % | entropie locale des octets ; puis entropie de l'overlay (données ajoutées en fin de fichier) |
+| flystudio | imports | 22 % | `richheader_hash07` (15 %) ; Rich header en tout : 20 % |
+| wacatac | réparti | 19 % au plus | aucune feature au-dessus de 5 % |
 
 ![Figure 6.4](../results/figures/C_shap_groupes_par_famille.png)
 
@@ -127,14 +130,15 @@ utilisée, pour chaque famille (test).**
 Ces indices rejoignent les profils de la section 3.4 et ce que l'on sait publiquement des
 familles :
 
-- **berbew** est une porte dérobée qui vole des mots de passe : la présence de la chaîne
-  « password » dans le fichier est son deuxième indice ;
+- **berbew** se reconnaît presque uniquement à son en-tête : ses fichiers sortent de la même chaîne
+  de fabrication (même éditeur de liens, même version de Windows visée). Ce n'est pas son
+  comportement de voleur de mots de passe que le modèle détecte ;
 - **grandoreiro**, minuscule chargeur sans imports classiques, se reconnaît à ses imports
   différés : il charge ses fonctions au dernier moment ;
 - **sfone** et **cosmu** se reconnaissent aux bibliothèques qu'ils importent (réseau pour sfone,
   la bibliothèque MFC de Visual C++ pour cosmu) ;
-- **upatre**, petit téléchargeur, se reconnaît surtout aux données ajoutées en fin de fichier
-  (overlay), dont l'entropie est caractéristique ;
+- **upatre**, petit téléchargeur, se reconnaît surtout à la répartition de l'entropie dans le fichier, y compris dans les
+  données ajoutées à la fin (overlay) ;
 - **wacatac** n'a pas d'indice dominant : c'est un nom générique donné à des malwares variés
   (section 2.6), sans signature commune.
 
@@ -174,7 +178,7 @@ donne 0,890.
 - Le modèle s'appuie d'abord sur **l'en-tête PE**, qui décrit la façon dont le fichier a été
   construit (éditeur de liens, pile, somme de contrôle).
 - Les autres groupes apportent une information **redondante** : aucun n'est irremplaçable.
-- Chaque famille a **ses propres indices**, cohérents avec ce que l'on sait d'elle.
+- Chaque famille a **ses propres indices**, qui décrivent surtout sa fabrication.
 - Les erreurs viennent de fichiers **construits autrement** que le reste de leur famille, qui
   ressemblent alors à wacatac, une étiquette générique.
 

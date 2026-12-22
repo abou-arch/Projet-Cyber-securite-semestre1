@@ -1,51 +1,51 @@
 famille,n_fichiers,rang,feature,group,name,shap_abs_mean,shap_mean,part_pct
-berbew,200,1,header_optional_minor_linker_version,header,header_optional_minor_linker_version,7.30759566568545,7.30759566568545,46.64854321231577
-berbew,200,2,strings_pattern_password,strings,strings_pattern_password,2.7982580701595317,-2.731358184056152,17.862874258082552
-berbew,200,3,header_optional_major_operating_system_version,header,header_optional_major_operating_system_version,2.5410765094764227,2.5410765094764227,16.221137947564955
-berbew,200,4,strings_avlength,strings,strings_avlength,0.2466306458490828,-0.2466306458490828,1.5743838146925069
-berbew,200,5,section_size_hash42,section,"section_size_hash42 (.idata, .flh, +91)",0.2132512497076151,0.1695576640948145,1.3613041268523605
-cosmu,200,1,imports_library_hash003,imports,"imports_library_hash003 (mfc42.dll, api-ms-win-core-largeinteger-l1-1-0.dll, +3)",5.796719206265513,5.7559126258908115,42.942537492819895
-cosmu,200,2,richheader_hash11,richheader,"richheader_hash11 (271926, 17066075, +53)",2.705720769265428,2.6918343360672736,20.04418558927178
-cosmu,200,3,strings_pattern_remote,strings,strings_pattern_remote,1.0763702450240655,-1.0739530981630205,7.97383277650253
-cosmu,200,4,imports_function_hash0892,imports,"imports_function_hash0892 (mfc42.dll:MFC42.DLL:ordinal859, user32.dll:CreatePopupMenu, +98)",0.284032972485238,0.25667996478953137,2.1041378987205235
-cosmu,200,5,strings_char_0x21,strings,strings_char_0x21,0.27446197622516233,-0.2714440541040146,2.033235229276453
-wacatac,200,1,datadirectories_BASERELOC_rva,datadirectories,datadirectories_BASERELOC_rva,0.3316064038766145,0.3199492103738142,4.971933766921029
-wacatac,200,2,header_optional_sizeof_code,header,header_optional_sizeof_code,0.2996224608766394,0.18415650709976258,4.492383178205548
-wacatac,200,3,section_entropy_max,section,section_entropy_max,0.27821898345658164,0.24760460284014146,4.171470581614341
-wacatac,200,4,header_optional_address_of_entrypoint,header,header_optional_address_of_entrypoint,0.2296269126075587,0.19357554279405798,3.442906371048702
-wacatac,200,5,section_size_hash05,section,"section_size_hash05 (.reloc, petite, +98)",0.22423463244313527,0.18966021062904254,3.362057329785401
-sfone,66,1,imports_library_hash218,imports,"imports_library_hash218 (mpr.dll, atwbxui15.dll, +2)",5.43557902656851,5.322580994727106,44.7306534134682
-sfone,66,2,imports_function_hash0680,imports,"imports_function_hash0680 (ws2_32.dll:gethostbyaddr, kernel32.dll:IsProcessInJob, +72)",5.039092226423334,4.921129979804796,41.467870634739086
-sfone,66,3,header_optional_minor_linker_version,header,header_optional_minor_linker_version,0.5087482910451784,0.43011175902179116,4.186608891197085
-sfone,66,4,header_dll_characteristic_HIGH_ENTROPY_VA,header,header_dll_characteristic_HIGH_ENTROPY_VA,0.2612144266654395,0.2576300225608419,2.1495947218609186
-sfone,66,5,header_dos_e_ip,header,header_dos_e_ip,0.13533716211252983,0.13443135917472732,1.1137212177079974
-upatre,200,1,section_overlay_entropy,section,section_overlay_entropy,0.9234818773410646,0.9061945530462251,10.967019101130989
-upatre,200,2,byteentropy_H07_hi5,byteentropy,byteentropy_H07_hi5,0.5166470275206667,0.4068197822352411,6.1355592983326925
-upatre,200,3,byteentropy_H07_hi2,byteentropy,byteentropy_H07_hi2,0.4439627701563167,-0.4439627701563167,5.2723808663298
-upatre,200,4,histogram_byte_0x5e,histogram,histogram_byte_0x5e,0.31766492343735087,-0.31766492343735087,3.772502058326883
-upatre,200,5,richheader_hash08,richheader,"richheader_hash08 (793723, 1253206, +53)",0.2929530490719883,0.29121970824107224,3.47903057302822
-grandoreiro,113,1,datadirectories_DELAY_IMPORT_size,datadirectories,datadirectories_DELAY_IMPORT_size,4.389023629543157,4.385781130478609,40.49458985910991
-grandoreiro,113,2,datadirectories_EXPORT_rva,datadirectories,datadirectories_EXPORT_rva,0.4092108271898455,0.40728937939685045,3.7755150146422682
-grandoreiro,113,3,strings_pattern_resource,strings,strings_pattern_resource,0.3585740997735898,0.35834685454189225,3.308323748063862
-grandoreiro,113,4,strings_char_0x78,strings,strings_char_0x78,0.3239121202776171,-0.31500939694274327,2.9885208119515334
-grandoreiro,113,5,section_entropy_hash41,section,"section_entropy_hash41 (.text, .gfids, +98)",0.2967332546440804,-0.2656443603939776,2.7377595699163693
-glupteba,200,1,header_optional_sizeof_stack_reserve,header,header_optional_sizeof_stack_reserve,6.836208754370054,6.794441502433028,51.49988041920478
-glupteba,200,2,header_coff_number_of_symbols,header,header_coff_number_of_symbols,0.8281769226156603,0.8281769226156603,6.238986258777838
-glupteba,200,3,section_size_hash14,section,"section_size_hash14 (.rdata, upx0, +96)",0.517438263127262,0.4809646790023104,3.898068305526839
-glupteba,200,4,richheader_hash21,richheader,"richheader_hash21 (65536, 17000530, +58)",0.30356265339853405,0.30356265339853405,2.2868582443108276
-glupteba,200,5,section_entropy_hash41,section,"section_entropy_hash41 (.text, .gfids, +98)",0.2453365776695772,0.22281516925932576,1.8482180498603644
-expiro,200,1,header_optional_checksum,header,header_optional_checksum,2.2619917372333207,2.2180505222664886,19.4100341940738
-expiro,200,2,section_vsize_hash05,section,"section_vsize_hash05 (.reloc, petite, +111)",1.7922872172176456,1.766899635112872,15.37952398285331
-expiro,200,3,datadirectories_DEBUG_size,datadirectories,datadirectories_DEBUG_size,0.569574846973357,0.506793332733992,4.887492325396084
-expiro,200,4,pefilewarnings_67,pefilewarnings,pefilewarnings_67,0.5481187175391867,0.5279066023078225,4.703378387606416
-expiro,200,5,section_size_hash05,section,"section_size_hash05 (.reloc, petite, +98)",0.5182746266331593,0.4945653415030511,4.447287785929171
-sinowal,9,1,header_optional_checksum,header,header_optional_checksum,3.2787110605096395,3.0074518682490976,35.08815259825414
-sinowal,9,2,pefilewarnings_67,pefilewarnings,pefilewarnings_67,1.2878627414735142,1.0769362105168172,13.782466208353386
-sinowal,9,3,header_characteristic_RELOCS_STRIPPED,header,header_characteristic_RELOCS_STRIPPED,0.8350050086469618,0.040215835025963605,8.93606744327051
-sinowal,9,4,pefilewarnings_57,pefilewarnings,pefilewarnings_57,0.3655317446724751,0.33041601019113703,3.911852371212072
-sinowal,9,5,section_entropy_max,section,section_entropy_max,0.34995084167818136,-0.2590259832666444,3.745108461244782
-flystudio,200,1,richheader_hash07,richheader,"richheader_hash07 (729064, 663407, +57)",1.4233385545391115,1.3875114330820175,13.780904479824232
-flystudio,200,2,datadirectories_RESOURCE_rva,datadirectories,datadirectories_RESOURCE_rva,0.6039902536085786,0.5844539318004566,5.847893296489718
-flystudio,200,3,imports_library_hash106,imports,"imports_library_hash106 (winspool.drv, packet.dll, +3)",0.436223705939826,0.4290188242436892,4.223561010288425
-flystudio,200,4,header_coff_number_of_symbols,header,header_coff_number_of_symbols,0.3588313233495402,0.3543214974047342,3.4742403173714163
-flystudio,200,5,imports_function_hash0470,imports,"imports_function_hash0470 (winspool.drv:OpenPrinterA, gdi32.dll:CreateEllipticRgn, +96)",0.32620269792484985,0.3221026051380491,3.1583267430136814
+berbew,200,1,header_optional_minor_linker_version,header,header_optional_minor_linker_version,9.579921060339027,9.579921060339027,72.4620148994515
+berbew,200,2,header_optional_major_operating_system_version,header,header_optional_major_operating_system_version,3.189413339244089,3.189413339244089,24.124553370864167
+berbew,200,3,strings_pattern_mutex,strings,strings_pattern_mutex,0.1763622301314702,0.1763622301314702,1.333994556635191
+berbew,200,4,header_characteristic_RELOCS_STRIPPED,header,header_characteristic_RELOCS_STRIPPED,0.05585606343349529,0.05585606343349529,0.4224923018937076
+berbew,200,5,header_dos_e_cp,header,header_dos_e_cp,0.029534363000248524,0.029534363000248524,0.22339635559523913
+cosmu,200,1,imports_library_hash003,imports,"imports_library_hash003 (mfc42.dll, api-ms-win-core-largeinteger-l1-1-0.dll, +3)",5.094084138096228,5.060140471507768,38.045065793178814
+cosmu,200,2,richheader_hash11,richheader,"richheader_hash11 (271926, 17066075, +53)",3.3703480267903188,3.3571108464043697,25.171377022655268
+cosmu,200,3,byteentropy_H09_hi9,byteentropy,byteentropy_H09_hi9,0.593283731656396,0.5896290425526385,4.430927717916671
+cosmu,200,4,imports_function_hash0252,imports,"imports_function_hash0252 (kernel32.dll:CloseHandle, kernel32.dll:GetTempPathW, +91)",0.25620354871712864,0.25620354871712864,1.913451094082601
+cosmu,200,5,header_dos_e_lfanew,header,header_dos_e_lfanew,0.2474889852649043,0.24637485886941676,1.8483665507356957
+wacatac,200,1,header_coff_timestamp,header,header_coff_timestamp,0.3240916107558225,0.292717597456905,4.605970852181071
+wacatac,200,2,datadirectories_BASERELOC_rva,datadirectories,datadirectories_BASERELOC_rva,0.28525534085334714,0.27423602740168834,4.05403207548435
+wacatac,200,3,header_optional_sizeof_code,header,header_optional_sizeof_code,0.27825473300545966,0.1981802232848337,3.954539849753109
+wacatac,200,4,section_entropy_max,section,section_entropy_max,0.2536991292790073,0.23376355200446167,3.605557058257891
+wacatac,200,5,section_size_hash05,section,"section_size_hash05 (.reloc, petite, +98)",0.22533587211032016,0.18729310371345434,3.202460120675277
+sfone,66,1,imports_library_hash218,imports,"imports_library_hash218 (mpr.dll, atwbxui15.dll, +2)",5.3472594799558815,5.255821385373692,42.364362195064324
+sfone,66,2,imports_function_hash0680,imports,"imports_function_hash0680 (ws2_32.dll:gethostbyaddr, kernel32.dll:IsProcessInJob, +72)",4.9708380349395185,4.8682668552088515,39.38211409312739
+sfone,66,3,header_optional_minor_linker_version,header,header_optional_minor_linker_version,0.515382574376633,0.43928695835997444,4.083185813548083
+sfone,66,4,header_dll_characteristic_HIGH_ENTROPY_VA,header,header_dll_characteristic_HIGH_ENTROPY_VA,0.24475347751756385,0.24195992117334938,1.9390914184963317
+sfone,66,5,byteentropy_H05_hi6,byteentropy,byteentropy_H05_hi6,0.17414255496381964,0.1721501161795588,1.3796671546827612
+upatre,200,1,byteentropy_H07_hi0,byteentropy,byteentropy_H07_hi0,1.1813266097634811,1.0973782803455172,10.063138744756579
+upatre,200,2,byteentropy_H07_hi3,byteentropy,byteentropy_H07_hi3,1.1463930805119535,1.0816614512785447,9.765557238679678
+upatre,200,3,section_overlay_entropy,section,section_overlay_entropy,0.8572433551179103,0.8428433513038661,7.302433340005206
+upatre,200,4,byteentropy_H08_hi0,byteentropy,byteentropy_H08_hi0,0.6498349301275144,0.6469267348104286,5.535623263723529
+upatre,200,5,header_coff_timestamp,header,header_coff_timestamp,0.6366342875481021,0.6226633423484524,5.423173500297677
+grandoreiro,113,1,datadirectories_DELAY_IMPORT_size,datadirectories,datadirectories_DELAY_IMPORT_size,5.612274271297195,5.609799573472175,40.38281782448436
+grandoreiro,113,2,datadirectories_EXPORT_rva,datadirectories,datadirectories_EXPORT_rva,0.9447911237375556,0.9434330100647048,6.798193742456744
+grandoreiro,113,3,strings_char_0x76,strings,strings_char_0x76,0.5177863673327314,0.2969919860758242,3.7257039719062544
+grandoreiro,113,4,strings_char_0x79,strings,strings_char_0x79,0.3603683734237986,0.35255057665724326,2.5930112589303964
+grandoreiro,113,5,section_entropy_hash41,section,"section_entropy_hash41 (.text, .gfids, +98)",0.29371293349973615,-0.2640455614210837,2.11339562410111
+glupteba,200,1,header_optional_sizeof_stack_reserve,header,header_optional_sizeof_stack_reserve,7.126251939065413,7.0859935794667885,53.8872768199745
+glupteba,200,2,header_coff_timestamp,header,header_coff_timestamp,0.8572828925572967,0.853562575910834,6.4825999612809175
+glupteba,200,3,section_size_hash14,section,"section_size_hash14 (.rdata, upx0, +96)",0.5440484189657881,0.5051730125332662,4.113984182283032
+glupteba,200,4,richheader_hash21,richheader,"richheader_hash21 (65536, 17000530, +58)",0.3167253009055476,0.3167253009055476,2.3950127095878835
+glupteba,200,5,section_entropy_hash41,section,"section_entropy_hash41 (.text, .gfids, +98)",0.24357078387856532,0.22286588317892403,1.841833037668857
+expiro,200,1,header_optional_checksum,header,header_optional_checksum,2.2070462858896787,2.164763255382452,18.728613520813404
+expiro,200,2,section_vsize_hash05,section,"section_vsize_hash05 (.reloc, petite, +111)",1.782860369004908,1.7575238703756129,15.129045107093308
+expiro,200,3,pefilewarnings_67,pefilewarnings,pefilewarnings_67,0.5919342812048174,0.5711203782372205,5.023052055266075
+expiro,200,4,section_size_hash05,section,"section_size_hash05 (.reloc, petite, +98)",0.4893723445346713,0.46705956748652555,4.152729177978978
+expiro,200,5,datadirectories_DEBUG_size,datadirectories,datadirectories_DEBUG_size,0.4889576972602957,0.43408895049566626,4.149210552837816
+sinowal,9,1,header_optional_checksum,header,header_optional_checksum,3.6904153025419544,3.5229075074911673,35.434511761247826
+sinowal,9,2,pefilewarnings_67,pefilewarnings,pefilewarnings_67,1.5149880135849314,1.2706454236885387,14.546563512390607
+sinowal,9,3,header_characteristic_RELOCS_STRIPPED,header,header_characteristic_RELOCS_STRIPPED,0.9263557923644969,0.07953633453141201,8.894653454593582
+sinowal,9,4,section_entropy_max,section,section_entropy_max,0.408422455692328,-0.2464853606910951,3.921577687968897
+sinowal,9,5,pefilewarnings_57,pefilewarnings,pefilewarnings_57,0.36558922462785054,0.33000322903684326,3.510302938246005
+flystudio,200,1,richheader_hash07,richheader,"richheader_hash07 (729064, 663407, +57)",1.5777327518620263,1.5467456382296723,14.783795860342252
+flystudio,200,2,datadirectories_RESOURCE_rva,datadirectories,datadirectories_RESOURCE_rva,0.5867556569630279,0.573556981139714,5.4980641317136065
+flystudio,200,3,imports_library_hash106,imports,"imports_library_hash106 (winspool.drv, packet.dll, +3)",0.573009681463255,0.5651992262876363,5.369260508000989
+flystudio,200,4,imports_function_hash0470,imports,"imports_function_hash0470 (winspool.drv:OpenPrinterA, gdi32.dll:CreateEllipticRgn, +96)",0.3498160672292067,0.34419864305843,3.2778741016061597
+flystudio,200,5,histogram_byte_0x61,histogram,histogram_byte_0x61,0.2884261757546423,0.27470718005597616,2.702633698960393

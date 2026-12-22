@@ -130,9 +130,9 @@ PowerPoint anglais (`rapport/soutenance_EN.pptx`), ce sont les diapositives 9 et
 - **Figure** : `C_shap_groupes_par_famille.png`.
 - Les trois features les plus importantes décrivent la fabrication du fichier : version de
   l'éditeur de liens, taille de pile, somme de contrôle.
-- berbew et glupteba : l'en-tête (64 %, 63 %) ; sfone : les imports (86 %) ; grandoreiro : les
-  imports différés (45 %). berbew vole des mots de passe, et la chaîne « password » est son
-  deuxième indice.
+- berbew et glupteba : l'en-tête (97 %, 66 %) ; sfone : les imports (82 %) ; grandoreiro : les
+  data directories (49 %), surtout les imports différés. Le modèle reconnaît la fabrication du
+  fichier, pas son comportement.
 
 ### 15. Pourquoi le modèle se trompe
 - **Tableau 6.4** : glupteba a d'ordinaire une pile de 16,8 Mo ; les 65 glupteba classés
