@@ -115,20 +115,31 @@ questions. À ajuster dès que la durée officielle est connue.*
 
 ## Partie C : importance des features (4 min)
 
-*À compléter par C, avec ses figures préfixées `C_`.*
+*Rédigé pour C (Kenneth), d'après la section 6 du rapport et ses résultats `C_`. Dans le
+PowerPoint anglais (`rapport/soutenance_EN.pptx`), ce sont les diapositives 9 et 10.*
 
-### 13. Quels groupes de features comptent le plus ?
-- **Figure** : importance par groupe (`C_importance_par_groupe.png`).
-- Méthode en une phrase : importance par permutation sur le test.
+### 13. L'en-tête du fichier compte le plus
+- **Figure** : `C_importance_par_groupe.png` (ou le graphique natif du PowerPoint).
+- Méthode en une phrase : on mélange un groupe de features à la fois sur le test et on mesure
+  la baisse du F1 macro.
+- En-tête PE : **−0,32** ; imports : −0,10 ; data directories : −0,08. L'en-tête seul : 0,891.
+- *Oral* : aucun groupe n'est irremplaçable (en retirer un coûte 0,021 au plus) : l'information
+  est redondante.
 
-### 14. Les features les plus importantes, avec leurs vrais noms
-- Top 10 des features, avec les noms des colonnes hachées retrouvés par `hash_lookup`
-  (ex. `imports_function_hash0581` = `kernel32.dll:VirtualAlloc`).
-- Comparaison avec les pistes de l'exploration : sections, Rich header, entropie, imports.
+### 14. Chaque famille a ses propres indices
+- **Figure** : `C_shap_groupes_par_famille.png`.
+- Les trois features les plus importantes décrivent la fabrication du fichier : version de
+  l'éditeur de liens, taille de pile, somme de contrôle.
+- berbew et glupteba : l'en-tête (64 %, 63 %) ; sfone : les imports (86 %) ; grandoreiro : les
+  imports différés (45 %). berbew vole des mots de passe, et la chaîne « password » est son
+  deuxième indice.
 
 ### 15. Pourquoi le modèle se trompe
-- Pour une ou deux paires de familles confondues (diapositive 11), les features qui les
-  rapprochent.
+- **Tableau 6.4** : glupteba a d'ordinaire une pile de 16,8 Mo ; les 65 glupteba classés
+  wacatac ont une pile ordinaire (1,1 Mo), comme wacatac.
+- Même chose pour expiro → wacatac (91) et flystudio → wacatac (59) : les fichiers confondus
+  sont construits autrement que leur famille.
+- *Transition* : « Ces limites, nous les résumons maintenant. »
 
 ---
 

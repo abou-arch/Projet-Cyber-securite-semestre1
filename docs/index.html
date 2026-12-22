@@ -69,7 +69,16 @@
       <label>Famille <select id="family-select"><option value="">toutes</option></select></label>
       <button class="button primary" id="draw">Tirer un fichier</button>
     </div>
+    <div class="controls famous-controls reveal" id="famous-controls">
+      <span class="famous-label">Malwares célèbres</span>
+    </div>
     <div class="result reveal" id="result">
+      <div class="card famous-card hidden" id="famous-card">
+        <h3 id="famous-name"></h3>
+        <p class="famous-story" id="famous-story"></p>
+        <div class="table-wrap"><table id="famous-static"><thead><tr></tr></thead><tbody><tr></tr></tbody></table></div>
+        <p class="caption">Données statiques lues dans la ligne de features EMBER2024 du fichier : il n'est jamais exécuté.</p>
+      </div>
       <div class="file-meta" id="file-meta">Tirez un fichier pour commencer.</div>
       <div class="verdict">
         <div class="verdict-box"><p class="stat-label">Famille prédite</p><p class="verdict-value" id="pred">–</p></div>

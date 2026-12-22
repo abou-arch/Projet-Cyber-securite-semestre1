@@ -22,6 +22,7 @@ from scripts.importance import shap_for_class
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "tests" / "data" / "exemple_ember2024.jsonl"
+FAMOUS = ROOT / "tests" / "data" / "celebres_ember2024.jsonl"   # scripts.celebres : 5 malwares célèbres
 MAX_UPLOAD_BYTES = 5_000_000      # même limite que .streamlit/config.toml (5 Mo)
 DEFAULT_THRESHOLD = 0.5           # sous ce seuil de probabilité : « famille probablement inconnue »
 REFUSED_BINARY = ("Ce fichier ressemble à un exécutable ou à un fichier binaire. L'interface n'accepte "
@@ -216,6 +217,25 @@ def read_feature_lines(raw):
 
 def vectorize_rows(rows):
     return np.vstack([vectorize(row) for row in rows]).astype(np.float32)
+
+
+def static_summary(row):
+    """Quelques données statiques lisibles d'une ligne EMBER2024 (taille, sections, imports…)."""
+    general = row.get("general") or {}
+    coff = (row.get("header") or {}).get("coff") or {}
+    imports = row.get("imports") or {}
+    stamp = coff.get("timestamp")
+    return {
+        "taille (Ko)": round(general.get("size", 0) / 1000, 1),
+        "entropie (sur 8)": round(float(general.get("entropy", 0)), 2),
+        "sections": len((row.get("section") or {}).get("sections") or []),
+        "DLL importées": len(imports),
+        "fonctions importées": sum(len(functions) for functions in imports.values()),
+        "Rich header": "oui" if row.get("richheader") else "non",
+        "date de compilation (en-tête)": (datetime.fromtimestamp(stamp, tz=timezone.utc).strftime("%d/%m/%Y")
+                                          if isinstance(stamp, (int, float)) and stamp > 0 else "?"),
+        "détections antivirus": row.get("detection_ratio") or "?",
+    }
 
 
 def describe_row(row, number):

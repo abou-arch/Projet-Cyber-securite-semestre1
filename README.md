@@ -450,7 +450,7 @@ statistiques d'usage (`.streamlit/config.toml`). Elle a quatre pages :
 | Page | Ce qu'elle montre |
 |---|---|
 | Tester un fichier du test | un fichier tiré au hasard (ou par son empreinte) : famille prédite, vraie famille, probabilités, et les 10 features qui ont le plus pesé (SHAP, avec leurs vrais noms) |
-| Analyser une ligne de features | des lignes JSON EMBER2024 déposées ou collées ; l'exemple `tests/data/exemple_ember2024.jsonl` contient 44 vraies lignes de familles hors des 10 |
+| Analyser une ligne de features | des lignes JSON EMBER2024 déposées ou collées, avec leurs données statiques (taille, sections, imports, date de l'en-tête…). Deux boutons : **Malwares célèbres** (5 vrais fichiers du test, voir § 6.8) et l'exemple `tests/data/exemple_ember2024.jsonl` (44 vraies lignes de familles hors des 10) |
 | Résultats du modèle | scores de `results/metrics.json` et figures `A_`, `B_`, `C_` |
 | Famille inconnue ? | effet du seuil « inconnue » sur le test, et sur les familles jamais vues de l'exemple |
 
@@ -479,6 +479,8 @@ Le fichier contient :
   les features qui ont le plus pesé (SHAP) ;
 - la courbe du seuil « famille inconnue » ;
 - les 32 fichiers de familles jamais vues de l'exemple ;
+- les 5 malwares célèbres (§ 6.8), avec leurs données statiques : un bouton par malware dans la
+  section « Démo » de la page ;
 - les scores et l'importance des groupes.
 
 Il ne contient aucun exécutable, et seulement les 12 premiers caractères des empreintes.
@@ -498,24 +500,42 @@ GitHub Pages depuis un dépôt privé demande un compte payant (GitHub Pro ou un
 
 Animations, inspirées de la page de référence choisie par A et écrites pour le projet :
 
-- **Une orbite en 3D** (`docs/assets/orbit3d.js`, WebGL) tourne derrière toute la page. C'est un
-  disque de rubans lumineux en spirale autour d'un trou noir, avec une planète éclairée et son
-  atmosphère. Three.js 0.160 (licence MIT) est copié dans `docs/assets/vendor/`, donc la page ne
-  dépend d'aucun serveur extérieur.
-- **La caméra suit le défilement en 3D** :
-  - grand à droite pour l'accueil ;
-  - petit au centre pour les résultats ;
-  - zoom dans le trou pour les familles inconnues ;
-  - disque incliné en perspective pour la méthode.
-
-  Un léger effet de profondeur suit la souris.
-- **Un viseur** suit la planète, et un autre suit la souris pour encadrer la carte survolée.
+- **Un fond en 3D** (`docs/assets/scene.js`, WebGL) : un siphon lumineux aspire un
+  bactériophage ; en défilant, la caméra plonge dans le siphon et débouche sur un circuit
+  imprimé où le phage infecte les puces une à une. Three.js 0.160 (licence MIT) est chargé
+  depuis jsDelivr.
+- **Un viseur** suit la souris pour encadrer la carte survolée (`docs/assets/fx.js`).
 - **Le reste du texte** : une section s'estompe quand on la quitte, les chiffres défilent, les
   barres se remplissent, la courbe se trace.
-- **Sans WebGL**, une version 2D du tourbillon prend le relais (`docs/assets/vortex.js`).
+- **Sans WebGL**, le fond reste noir et la page reste lisible.
 
 Tout est coupé si l'ordinateur demande moins de mouvements (réglage d'accessibilité « réduire les
 animations »).
+
+### 6.8 Malwares célèbres et présentation de soutenance
+
+**Cinq malwares célèbres pour la démo.** `tests/data/celebres_ember2024.jsonl` contient les
+lignes de features EMBER2024 de cinq vrais fichiers du test, un par famille connue du grand
+public : Glupteba, Upatre, Sinowal (Torpig), Expiro et Berbew. Pour chaque famille, le script
+garde le fichier bien classé dont l'étiquette est la plus sûre, et ajoute un court texte
+(`demo`) qui dit ce qui l'a rendue célèbre. **Ce sont des features, pas des exécutables** : rien
+n'est téléchargé ni exécuté.
+
+```bash
+python -m scripts.celebres          # -> tests/data/celebres_ember2024.jsonl (46 Ko)
+python -m scripts.export_demo       # les ajoute à docs/data/demo.json
+```
+
+Les deux démos les chargent d'un clic : le bouton « Malwares célèbres » de l'interface
+Streamlit (page « Analyser une ligne de features ») et les cinq boutons de la page statique.
+
+**Présentation en anglais.** `rapport/soutenance_EN.pptx` (13 diapositives, notes d'oral
+comprises) se reconstruit à partir des résultats :
+
+```bash
+python rapport/soutenance/figures_en.py     # 3 figures en anglais (jeu préparé nécessaire)
+python rapport/soutenance/build_pptx.py     # -> rapport/soutenance_EN.pptx (python-pptx)
+```
 
 ## 7. Sécurité
 

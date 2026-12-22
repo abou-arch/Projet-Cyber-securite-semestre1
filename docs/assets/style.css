@@ -243,3 +243,10 @@ td .tag { margin: 0; transition: background .3s, color .3s; }
   .reveal { opacity: 1; transform: none; }
   #curve .curve { stroke-dashoffset: 0; }
 }
+
+/* Malwares célèbres */
+.famous-controls { align-items: center; }
+.famous-label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.famous-card { margin-bottom: 18px; }
+.famous-story { color: var(--muted); margin: 6px 0 14px; max-width: 70ch; }
+.famous-card table th, .famous-card table td { white-space: nowrap; }

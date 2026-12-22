@@ -87,6 +87,30 @@ def export(res, per_family=20, top=8, seed=0):
     unknown = [{"famille": r.get("family") or "aucune", "proba": _round(p)}
                for r, p in zip(examples, unknown_proba)]
 
+    famous = []
+    if core.FAMOUS.is_file():
+        famous_rows = core.read_feature_lines(core.FAMOUS.read_bytes())[0]
+        X_famous = core.vectorize_rows(famous_rows)
+        famous_proba = core.predict_proba(res.model, X_famous, len(families))
+        for row, x, p in zip(famous_rows, X_famous, famous_proba):
+            top_features = explainer.top(x, int(p.argmax()), data.feature_names, res.index, n=top)
+            story = row.get("demo") or {}
+            date = row.get("first_submission_date")
+            famous.append({
+                "nom": story.get("nom", row.get("family")), "periode": story.get("periode"),
+                "resume": story.get("resume"),
+                "sha256": str(row.get("sha256", ""))[:HASH_PREFIX],
+                "date": (datetime.fromtimestamp(date, tz=timezone.utc).strftime("%Y-%m-%d")
+                         if isinstance(date, (int, float)) else "?"),
+                "famille": row.get("family"),
+                "confiance": row.get("family_confidence"),
+                "proba": _round(p),
+                "statique": core.static_summary(row),
+                "explication": [] if top_features is None else [
+                    {"feature": f, "contribution": round(float(c), 4)}
+                    for f, c in zip(top_features.feature, top_features.contribution)],
+            })
+
     rejection = core.rejection_table(pmax, correct)
     m = res.metrics or {}
     per_family_scores = m.get("test_per_family", {})
@@ -117,6 +141,7 @@ def export(res, per_family=20, top=8, seed=0):
                   for r in rejection.itertuples()],
         "echantillon": samples,
         "inconnues": unknown,
+        "celebres": famous,
         "groupes": groups,
         "shap_groupes": shap_groups,
     }

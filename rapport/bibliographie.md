@@ -19,5 +19,8 @@ Ajoutez vos références ici, par ordre alphabétique de clé.
   Information Processing Systems 30 (NIPS 2017)*, p. 3146–3154, 2017.
 - **[permutation-importance]** scikit-learn, « Permutation feature importance ».
   https://scikit-learn.org/stable/modules/permutation_importance.html
+- **[shap]** S. M. Lundberg et S.-I. Lee, « A Unified Approach to Interpreting Model
+  Predictions », *Advances in Neural Information Processing Systems 30 (NIPS 2017)*,
+  p. 4765–4774, 2017.
 - **[scikit-learn]** F. Pedregosa et al., « Scikit-learn: Machine Learning in Python »,
   *Journal of Machine Learning Research*, vol. 12, p. 2825–2830, 2011.

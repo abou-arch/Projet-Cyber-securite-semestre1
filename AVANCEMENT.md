@@ -1,6 +1,6 @@
 # Avancement du projet
 
-*État au 24/11/2026, d'après les branches `Abou`, `phase4`, `Bryce`, `phase3-evaluation`, `Kenneth` et `main`. Cochez les cases
+*État au 22/12/2026, d'après les branches `main`, `Abou`, `phase4`, `Bryce`, `phase3-evaluation` et `Kenneth`. Cochez les cases
 au fil de l'eau (`- [x]`) et mettez la date ci-dessus à jour.*
 
 Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
@@ -9,14 +9,14 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 
 | Branche | Dernier commit | État |
 |---|---|---|
-| `Abou` | 19/11 : modèle final refait (`results/`), démo avec le phage en 3D | **branche de référence** : tout le travail commun y est |
-| `phase4` | 23/11 : sections 4 et 5, diapositives 9 à 12 (Bryce, compte `JimmyQuiRit`) | part de `Abou` à jour, s'y ajoute sans conflit ; **à relire par A**, puis à intégrer sur `Abou` |
-| `main` | 26/09 : fichier d'exemple | ne contient rien du travail depuis le 26/09 ; la PR #3 (`Abou` → `main`) attend un relecteur |
+| `main` | 22/12 : tout le travail commun (Abou + phase4 + section 6), malwares célèbres, PowerPoint anglais | **branche de référence** depuis le 22/12 |
+| `Abou` | 22/12 : identique à `main` | on peut continuer dessus, puis fusionner dans `main` |
+| `phase4` | 04/12 : sections 4 et 5, variante à 20 familles, diapositives 9 à 12 (Bryce, compte `JimmyQuiRit`) | relue et intégrée dans `Abou` puis `main` le 22/12 (sans conflit) |
 | `phase3-evaluation` | 14/11 : `evaluate.py` (Bryce, compte `JimmyQuiRit`) | intégrée sur `Abou` ; **ne pas la fusionner** (partie d'un `Abou` du 24/10 : 9 conflits, `find_dataset` perdu, `.idea/` commité) |
 | `Bryce` | 09/10 : premier `train.py` | dépassée : remplacée par `phase3-evaluation` |
-| `Kenneth` | 17/11 : calcul complet sur les vraies données (`calcul_17nov/`) | chiffres repris ci-dessous et correction de l'ablation intégrée sur `Abou` ; **ne pas la fusionner** (`K_01_exploration.py` cassé, modèle et `.DS_Store` commités, figures dans l'ancienne palette) |
+| `Kenneth` | 17/11 : calcul complet sur les vraies données (`calcul_17nov/`) | chiffres repris ci-dessous, correction de l'ablation intégrée, section 6 rédigée d'après son calcul (22/12) ; **ne pas la fusionner** (`K_01_exploration.py` cassé, modèle et `.DS_Store` commités, figures dans l'ancienne palette) |
 
-À faire par chacun pour repartir sur la même base : `git checkout Abou` puis `git pull`.
+À faire par chacun pour repartir sur la même base : `git checkout main` puis `git pull`.
 
 ## Où en est-on ?
 
@@ -25,9 +25,9 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 | 0. Installation (mêmes données sur les 3 machines) | ✅ |
 | 1. Exploration, premiers modèles, outils | ✅ |
 | 2. Variantes, modèle final, importance | ✅ HistGradientBoosting retenu (F1 macro 0,917) ; calcul refait sur `Abou`, dans `results/` |
-| 3. Évaluation détaillée, interprétation | 🔶 calculs faits, dans `results/` (étape `bruit` comprise) ; interprétation et rédaction à faire |
-| 4. Rapport et soutenance | 🔶 sections 1, 2, 3, 8 et diapositives 1 à 8 prêtes ; sections 4, 5 et diapositives 9 à 12 rédigées par B (`phase4`, à relire) ; celles de C à rédiger |
-| 5. Interface web de démonstration | 🔶 `docs/data/demo.json` réexporté avec le modèle final ; reste à publier |
+| 3. Évaluation détaillée, interprétation | ✅ calculs dans `results/` ; interprétation dans les sections 5 (B) et 6 (C) |
+| 4. Rapport et soutenance | 🔶 sections 1 à 6 et 8 rédigées ; PowerPoint anglais `rapport/soutenance_EN.pptx` (13 diapositives) ; restent les sections 7 et 9, la relecture et la répétition |
+| 5. Interface web de démonstration | ✅ démo locale et page statique, avec 5 malwares célèbres (boutons) ; reste à servir GitHub Pages depuis `main` |
 
 ### Chiffres du calcul complet (`results/`, 18/11)
 
@@ -70,7 +70,7 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
       l'ablation intégrée sur `Abou` le 18/11
 
 ### Reste à faire
-- [ ] Ajouter un relecteur à la PR #3 (C relit A), puis la fusionner
+- [x] Fusionner tout le travail dans `main` (22/12 : `Abou` + `phase4`, tests verts)
 - [x] Sorties des notebooks 01 et 02 vidées
 - [x] Licence d'EMBER2024 vérifiée sur Hugging Face : Apache 2.0, accès libre, citation demandée (section 8.8)
 - [x] `ExamplesJson1FilesdatasetChallenges` déplacé dans `tests/data/exemple_ember2024.jsonl` (44 vraies
@@ -134,17 +134,19 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
 ### Reste à faire
 - [x] Refaire `python -m scripts.importance --ablation` sur `Abou` (19/11, figures `C_` dans la nouvelle
       palette) ; l'ablation reprend le calcul de Kenneth, car elle manque de mémoire sur la machine de A
-- [ ] Confirmer les noms : `python -m scripts.hash_lookup noms imports_library_hash003 imports_library_hash218`
-      (probablement `mfc42.dll` pour cosmu et `mpr.dll` pour sfone)
+- [x] Noms confirmés (SHAP, index des noms) : `imports_library_hash003` = mfc42.dll (cosmu),
+      `imports_library_hash218` = mpr.dll (sfone)
 - [ ] Remplir les cellules « À compléter » du notebook 04 (groupes, features, familles, confusions vers
       wacatac) ; pistes du calcul : `header` compte pour presque toutes les familles (surtout glupteba, berbew
       et sfone ; très peu pour cosmu), `imports` pour sfone et grandoreiro, `datadirectories`
       presque seulement pour grandoreiro
-- [ ] Relier les indices aux descriptions publiques des familles (Malpedia, éditeurs), sans télécharger d'échantillon
+- [x] Relier les indices aux descriptions publiques des familles (section 6.4 ; berbew vole des mots de passe et
+      la chaîne « password » est son 2e indice)
 - [x] Transmettre à B : groupes et features utiles pour un modèle réduit (`results/importances*.csv`,
       lus par l'étape `reduit` : 100 features donnent le même F1 macro)
-- [ ] Rédiger la section 6 (importance) et la section 7 (discussion, avec B) ; diapositives 13 à 15, dans
-      la présentation commune
+- [x] Section 6 (importance) rédigée d'après le calcul de Kenneth, et diapositives 13 à 15
+      (`rapport/diapositives.md`, diapositives 9 et 10 du PowerPoint) : **à relire par Kenneth**
+- [ ] Section 7 (discussion, avec B : `rapport/apports_B_discussion.md`)
 
 ## Ensemble
 
@@ -205,7 +207,9 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 - [x] Animations proches de la page de référence (apparitions, compteurs, curseur, sections qui
       s'estompent) ; fond en 3D (Three.js, 19/11) : un phage aspiré par un siphon puis lâché sur un circuit
 - [x] Réexporter `docs/data/demo.json` avec le modèle final (HistGradientBoosting), puis le pousser (19/11)
-- [ ] Après la fusion de la PR #3 : faire servir GitHub Pages depuis `main` (facultatif)
+- [x] 5 malwares célèbres (Glupteba, Upatre, Sinowal, Expiro, Berbew) : `scripts/celebres.py`, bouton dans les
+      deux démos, diapositive 11 du PowerPoint (22/12)
+- [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages, facultatif)
 - [ ] Scénario de démo pour la soutenance (2 minutes) : un fichier bien classé, une confusion
       vers wacatac, un fichier à faible confiance ; diapositive « Démo » dans `rapport/diapositives.md`
 - [ ] Copie d'écran de secours dans `results/figures/` si la démo ne marche pas le jour J
@@ -214,8 +218,9 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
 
 ## Prochaines actions (par ordre)
 
-1. **Tous** : `git checkout Abou` puis `git pull` ; `python -m pip install -r requirements.txt`.
-   Ne plus travailler sur `Bryce`, `phase3-evaluation` ni `Kenneth` : tout est sur `Abou`.
+1. **Tous** : `git checkout main` puis `git pull` ; `python -m pip install -r requirements.txt`.
+   Ne plus travailler sur `Bryce`, `phase3-evaluation` ni `Kenneth` : tout est sur `main`.
+   Le point du 22/12 est dans `POINT_EQUIPE.md`.
 2. ✅ *Fait le 19/11.* **A** (qui a la variante `conf05`), ou Kenneth : refaire le calcul final sur `Abou` à jour et
    comparer aux chiffres du 17/11 (F1 macro 0,917) :
    `python -m scripts.train` (≈ 10 min), `python -m scripts.importance --ablation` (≈ 30 min),

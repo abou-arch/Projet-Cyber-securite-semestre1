@@ -271,11 +271,16 @@ def test_load_dataset_rejects_duplicated_samples(tmp_path, fake_ember):
 
 
 def test_find_dataset_uses_variable_then_standard_folders(tmp_path, fake_ember, monkeypatch):
+    from malware_family import dataset
     from malware_family.dataset import find_dataset
 
     remote, _, _ = fake_ember
     home, project = tmp_path / "home", tmp_path / "projet"
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))  # Windows : expanduser lit USERPROFILE
+    # Sans le chemin absolu C:/ember2024 : le test ne doit pas dépendre de la machine.
+    monkeypatch.setattr(dataset, "STANDARD_PATHS",
+                        tuple(p for p in dataset.STANDARD_PATHS if not p.is_absolute()))
     monkeypatch.delenv("EMBER_DATASET", raising=False)
     with pytest.raises(FileNotFoundError, match="EMBER_DATASET"):
         find_dataset(project)

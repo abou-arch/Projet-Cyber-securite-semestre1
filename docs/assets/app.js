@@ -141,7 +141,37 @@ function placeThreshold() {
   line.style.left = `${left}px`;
 }
 
+function renderFamous(item) {
+  // Un malware célèbre : son histoire, ses données statiques, puis la prédiction comme pour le test.
+  const card = $("famous-card");
+  $("famous-name").textContent = `${item.nom} · ${item.periode || ""}`;
+  $("famous-story").textContent = item.resume || "";
+  const head = $("famous-static").querySelector("thead tr"), body = $("famous-static").querySelector("tbody tr");
+  head.replaceChildren(); body.replaceChildren();
+  for (const [key, value] of Object.entries(item.statique || {})) {
+    head.append(el("th", "", key));
+    body.append(el("td", "", typeof value === "number" ? value.toLocaleString("fr-FR") : String(value)));
+  }
+  card.classList.remove("hidden");
+  renderSample({ ...item, id: item.nom });
+  document.querySelectorAll(".famous-controls .button").forEach((b) => b.classList.toggle("primary", b.dataset.name === item.nom));
+}
+
+function setupFamous(data) {
+  const box = $("famous-controls");
+  if (!data.celebres || !data.celebres.length) { box.classList.add("hidden"); return; }
+  for (const item of data.celebres) {
+    const button = el("button", "button ghost", item.nom.split(" (")[0]);
+    button.dataset.name = item.nom;
+    button.title = item.resume || "";
+    button.addEventListener("click", () => renderFamous(item));
+    box.append(button);
+  }
+}
+
 function draw() {
+  $("famous-card").classList.add("hidden");
+  document.querySelectorAll(".famous-controls .button").forEach((b) => b.classList.remove("primary"));
   const family = $("family-select").value;
   const pool = state.data.echantillon.filter((s) => !family || s.famille === family);
   if (!pool.length) return;
@@ -268,6 +298,7 @@ async function main() {
   for (const f of data.familles) select.append(new Option(f, f));
   $("draw").addEventListener("click", draw);
   select.addEventListener("change", draw);
+  setupFamous(data);
   renderFamilyScores(data);
   renderGroups(data);
   renderCurve();

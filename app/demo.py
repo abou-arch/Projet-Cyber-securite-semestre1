@@ -248,11 +248,15 @@ def page_feature_lines(res, threshold):
     uploaded = st.file_uploader("Fichier de features (.jsonl, .json, .txt ; 5 Mo au plus)",
                                 type=["jsonl", "json", "txt"])
     pasted = st.text_area("… ou lignes JSON collées ici", height=100)
-    if st.button("Utiliser l'exemple : 44 vraies lignes d'EMBER2024, de familles hors des 10"):
-        st.session_state.use_example = True
+    left, right = st.columns(2)
+    if left.button("Malwares célèbres : Glupteba, Upatre, Sinowal, Expiro, Berbew", type="primary"):
+        st.session_state.use_example = "celebres"
+    if right.button("Utiliser l'exemple : 44 vraies lignes d'EMBER2024, de familles hors des 10"):
+        st.session_state.use_example = "exemple"
     raw = uploaded.getvalue() if uploaded else pasted.encode("utf-8") if pasted.strip() else None
     if raw is None and st.session_state.get("use_example"):
-        raw = core.EXAMPLE.read_bytes()
+        source = core.FAMOUS if st.session_state.use_example == "celebres" else core.EXAMPLE
+        raw = source.read_bytes()
     if raw is None:
         st.info("Déposez un fichier, collez des lignes, ou utilisez l'exemple.")
         return
@@ -267,6 +271,11 @@ def page_feature_lines(res, threshold):
     st.dataframe(table, hide_index=True, use_container_width=True, height=min(300, 40 + 35 * len(table)))
     number = st.number_input("Ligne à analyser", 1, len(rows), 1)
     row = rows[number - 1]
+    story = row.get("demo")
+    if isinstance(story, dict):
+        st.info(f"**{story.get('nom', '?')}** ({story.get('periode', '?')}). {story.get('resume', '')}")
+    st.caption("Données statiques de ce fichier (lues dans sa ligne de features, sans l'exécuter)")
+    st.dataframe(pd.DataFrame([core.static_summary(row)]), hide_index=True, use_container_width=True)
     if row.get("file_type") not in (None, "Win32"):
         st.warning(f"Fichier {row.get('file_type')} : le modèle n'a appris que des fichiers Win32, "
                    "sa réponse a peu de sens.")

@@ -47,6 +47,15 @@ def test_example_lines_are_read():
     assert core.describe_row(rows[0], 1)["n°"] == 1
 
 
+def test_famous_lines_and_their_static_data():
+    rows, errors = core.read_feature_lines(core.FAMOUS.read_bytes())
+    assert not errors and [r["family"] for r in rows] == ["glupteba", "upatre", "sinowal", "expiro", "berbew"]
+    assert all(r["demo"]["nom"] and r["demo"]["resume"] for r in rows)
+    summary = core.static_summary(rows[0])  # glupteba : 16 sections, pas de Rich header
+    assert summary["sections"] == 16 and summary["Rich header"] == "non"
+    assert summary["fonctions importées"] > 0 and summary["taille (Ko)"] > 0
+
+
 @pytest.mark.parametrize("content", [b"MZ\x90\x00\x03" + bytes(200), b"\x7fELF\x02\x01", b"%PDF-1.7\n",
                                      b"PK\x03\x04zip", b"abc\x00def", b"\xff\xfe\xfa invalide"])
 def test_binary_files_are_refused(content):
