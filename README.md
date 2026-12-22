@@ -565,8 +565,9 @@ tourne en JavaScript, sans serveur. Installation : `chrome://extensions`, mode d
 python -m scripts.export_extension
 ```
 
-La version 2 (analyser un `.exe`) demande un détecteur sain / malveillant : voir
-[DETECTEUR.md](DETECTEUR.md).
+La version 2 (analyser un `.exe`) demande un détecteur sain / malveillant. Les commandes sont dans
+[DETECTEUR.md](DETECTEUR.md) : `malware_family.prepare_detector` (données), `scripts.train_detector`
+(entraînement), `scripts.ablation_portable` (features à garder).
 
 ## 7. Sécurité
 
@@ -606,11 +607,15 @@ dépendances. Les tests vérifient qu'elle donne des vecteurs identiques au bit 
 malware_family/
   download.py        téléchargement et vérification des archives EMBER2024 utiles
   prepare.py         sélection des familles et vectorisation → data/processed/
+  prepare_detector.py  jeu sain / malveillant pour l'extension (DETECTEUR.md)
   dataset.py         load_dataset() pour scikit-learn, et vérification de l'installation
   ember_features.py  vectorisation EMBER2024 (2568 features) et noms des features
+  tree_shap.py       SHAP exact pour HistGradientBoosting
   figures.py         conventions communes pour les figures du rapport
 notebooks/           01_exploration, 02_features (A) ; 03_modeles (B) ; 04_importance (C)
-scripts/             hash_lookup.py (A) ; train.py, evaluate.py (B) ; importance.py (C)
+scripts/             hash_lookup.py (A) ; train.py, evaluate.py (B) ; importance.py (C) ;
+                     train_detector.py (B), ablation_portable.py (C), export_extension.py (A)
+extension/           extension Chrome (version 1)
 app/                 interface web de démonstration (Streamlit) : demo.py, et core.py (sa logique)
 .streamlit/          réglages de l'interface : en local seulement, thème sombre
 docs/                démo statique pour GitHub Pages (HTML, CSS, JS) ; données : scripts/export_demo.py

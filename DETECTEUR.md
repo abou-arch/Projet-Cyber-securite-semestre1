@@ -22,37 +22,63 @@ d'abord un **détecteur** (sain ou malveillant), et ne demander la famille que s
 | 5. Extraire les features d'un `.exe` en JavaScript | Abou | mêmes valeurs que l'extracteur Python |
 | 6. Brancher le tout dans l'extension | Abou | version 2 |
 
-Les étapes 2 et 3 attendent l'étape 1. **Le script de préparation n'existe pas encore** :
-`malware_family/prepare.py` ne garde que les malwares. L'étape 5 peut avancer en parallèle.
+Les scripts des étapes 1 à 4 sont prêts. Bryce et Kenneth peuvent travailler en même temps : si le
+modèle de Bryce n'existe pas encore, le script de Kenneth prend un réglage par défaut. L'étape 5
+avance en parallèle.
+
+## Avant de commencer
+
+```bash
+git checkout main
+git pull
+python -m pip install -r requirements.txt
+```
+
+Il faut les deux archives `Win32_train.zip` et `Win32_test.zip` (les mêmes que pour les familles).
+Les commandes supposent `C:/ember2024/raw` ; adaptez le chemin si les vôtres sont ailleurs.
+**Mémoire** : fermez le navigateur et les gros logiciels avant d'entraîner. Si Python s'arrête avec
+`MemoryError`, ajoutez `--lignes 50000`.
 
 ## Le jeu de données (étape 1)
 
-- EMBER2024 Win32 : 780 000 fichiers sains et 780 000 malveillants dans le train, 180 000 de chaque
-  dans le test. Tout prendre ferait 16 Go en mémoire.
-- Proposition : 100 000 de chaque pour le train, 30 000 de chaque pour le test, tirés au hasard
-  avec une graine fixe et répartis sur toutes les semaines. Environ 2 Go pour le train.
-- `y = 0` : sain, `y = 1` : malveillant. Découpage dans le temps conservé, doublons retirés, lignes
-  triées par date.
+```bash
+python -m malware_family.prepare_detector --data-dir C:/ember2024/raw --out-dir C:/ember2024/processed/Win32_detecteur --jobs 5
+python -m malware_family.dataset C:/ember2024/processed/Win32_detecteur
+```
+
+- `y = 0` : sain, `y = 1` : malveillant. Train : 100 000 de chaque. Test : 30 000 de chaque.
+- Chaque semaine d'EMBER2024 fournit autant de fichiers des deux classes. Le découpage dans le temps
+  est conservé et aucun fichier du test n'est dans le train.
+- Le tirage est fixe (`--seed 0`) : tout le monde obtient exactement le même jeu.
+- Il occupe 2,7 Go sur le disque. La préparation a pris 10 minutes sur le PC d'Abou.
 
 ## Bryce : le détecteur
 
-1. Entraîner un `HistGradientBoostingClassifier` de scikit-learn, avec les mêmes colonnes
-   catégorielles que `scripts/train.py`. **Pas de LightGBM ni de XGBoost** : l'export vers
-   l'extension ne lit que ce type de modèle.
-2. Choisir les réglages sur les dernières semaines du train, jamais sur le test.
-3. Ne pas se contenter de l'exactitude. Un utilisateur dépose surtout des fichiers sains : à 1 % de
-   fausses alertes, un fichier sain sur cent serait accusé à tort. À donner :
-   - le taux de détection à 1 % et à 0,1 % de fausses alertes, et l'AUC ;
-   - le seuil de probabilité correspondant, **fixé sur la validation**, puis le taux de fausses
-     alertes réellement obtenu sur le test ;
-   - les mêmes chiffres semaine par semaine, pour voir s'il vieillit.
-4. Garder un modèle petit : moins de 5 Mo une fois exporté. Le modèle de familles en fait 1,8.
-
-Pour vérifier que le modèle s'exporte :
-
 ```bash
-python -m scripts.export_extension --model models/detecteur.joblib --familles sain malveillant --out extension/data/detecteur.json
+python -m scripts.train_detector --dataset C:/ember2024/processed/Win32_detecteur
 ```
+
+Le script compare deux réglages de `HistGradientBoostingClassifier` sur les dernières semaines du
+train, fixe les seuils sur ces mêmes semaines, réentraîne le meilleur, puis mesure sur le test. Il
+utilise 100 000 lignes par défaut ; `--lignes 0` prend les 200 000 si la mémoire suit (environ 8 Go).
+
+| Fichier de `results/detecteur/` | Ce qu'il faut y regarder |
+|---|---|
+| `metrics.json` | AUC, malwares détectés et fausses alertes à deux seuils (1 % et 0,1 % visés) |
+| `par_semaine.csv` | le détecteur vieillit-il au fil du test ? |
+| `familles_manquees.csv` | les familles de malwares qui lui échappent le plus |
+
+À faire ensuite :
+
+1. **Choisir le seuil** et le justifier. Un utilisateur dépose surtout des fichiers sains : à 1 % de
+   fausses alertes, un fichier sain sur cent est accusé à tort.
+2. Comparer les fausses alertes visées à celles réellement obtenues sur le test.
+3. Exporter vers l'extension avec la commande affichée à la fin de l'entraînement, et vérifier que
+   le fichier fait moins de 5 Mo.
+4. Écrire une demi-page : réglage, scores, seuil choisi, limites.
+
+Si tu essaies d'autres réglages, reste sur `HistGradientBoostingClassifier` : l'export ne lit ni
+LightGBM ni XGBoost. Et ne choisis jamais un réglage d'après le test.
 
 ## Kenneth : quelles features garder
 
@@ -65,14 +91,38 @@ valeur légèrement différente peut changer la réponse. Mesure ce que l'on per
 | `authenticode` | 8 | demande de lire la signature numérique et ses certificats |
 | `strings` | 177 | 77 motifs de texte à reproduire exactement |
 
-1. Pour chaque ligne, puis pour `pefilewarnings` + `authenticode`, puis pour les trois ensemble :
-   réentraîner sans ces features et comparer au modèle complet.
-2. Le faire pour le **détecteur** (détection à 1 % de fausses alertes) et pour le **modèle de
-   familles** (F1 macro et F1 de chaque famille). À surveiller : `pefilewarnings` pèse 18 % dans les
-   décisions pour sinowal.
-3. **Mettre les colonnes à zéro au lieu de les supprimer.** Le modèle garde 2 568 colonnes et
-   l'extension n'a rien à changer.
-4. Conclure par une phrase : « on garde tel ensemble, on perd tant ».
+```bash
+python -m scripts.ablation_portable detecteur
+python -m scripts.ablation_portable familles
+```
+
+Chaque commande réentraîne le modèle complet, puis cinq versions sans un ou plusieurs de ces groupes.
+C'est long, mais chaque ligne est enregistrée dès qu'elle est prête : si tu arrêtes, relance la même
+commande et elle reprend. Tableaux : `results/detecteur/ablation_detecteur.csv` et
+`ablation_familles.csv`.
+
+À faire ensuite :
+
+1. Pour le **détecteur**, regarder `detection_fa_1%` : combien de malwares détectés en moins ?
+2. Pour les **familles**, regarder `f1_macro` et le F1 de chaque famille. À surveiller :
+   `pefilewarnings` pèse 18 % dans les décisions pour sinowal, mais sinowal n'a que 9 fichiers dans
+   le test, donc son F1 bouge beaucoup pour un seul fichier.
+3. Conclure par une phrase : « on garde tel ensemble, on perd tant ».
+
+Les features retirées sont mises à zéro : le modèle garde 2 568 colonnes et l'extension n'a rien à
+changer.
+
+## Étape 4 : les deux modèles définitifs (Bryce)
+
+Exemple si Kenneth recommande de retirer `pefilewarnings` et `authenticode` :
+
+```bash
+python -m scripts.train_detector --sans pefilewarnings authenticode
+python -m scripts.train --candidates hgb_lr0.1_leaves31 hgb_lr0.05_leaves63 --sans pefilewarnings authenticode --model models/familles_portable.joblib --results-dir results/familles_portable
+```
+
+La deuxième commande écrit à côté du modèle final : `models/best_model.joblib` ne change pas.
+Les modèles ne sont pas dans Git : envoie les deux `.joblib` à Abou.
 
 Kenneth, relis aussi la section 6.4 : le calcul SHAP était faux et je l'ai refait (voir
 [POINT_EQUIPE.md](POINT_EQUIPE.md)).

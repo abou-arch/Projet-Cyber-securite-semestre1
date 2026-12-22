@@ -48,8 +48,8 @@ from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, classification_report, f1_score
 
-from malware_family.dataset import find_dataset, load_dataset
-from malware_family.ember_features import CATEGORICAL_FEATURES
+from malware_family.dataset import find_dataset, load_dataset, without_groups
+from malware_family.ember_features import CATEGORICAL_FEATURES, FEATURE_GROUPS
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATION_FRACTION = 0.15
@@ -148,6 +148,9 @@ def main(argv=None):
                         help=f"graine des modèles (défaut : {RANDOM_STATE})")
     parser.add_argument("--candidates", nargs="+", choices=list(candidates()), metavar="modele",
                         help="modèles comparés (défaut : tous) : " + ", ".join(candidates()))
+    parser.add_argument("--sans", nargs="+", choices=list(FEATURE_GROUPS), default=[], metavar="GROUPE",
+                        help="groupes de features mis à zéro (extension, voir DETECTEUR.md) ; à utiliser "
+                             "avec --model et --results-dir pour ne pas remplacer le modèle final")
     args = parser.parse_args(argv)
     names = args.candidates or list(candidates())
 
@@ -159,6 +162,8 @@ def main(argv=None):
     if not data.meta_train.first_seen.is_monotonic_increasing:
         raise SystemExit(f"{path} : les lignes du train ne sont pas triées par date.")
 
+    data.X_train = without_groups(data.X_train, data.feature_names, args.sans)
+    data.X_test = without_groups(data.X_test, data.feature_names, args.sans)
     n_train = len(data.y_train)
     cut = n_train - max(1, round(n_train * VALIDATION_FRACTION))
     X_fit, y_fit = data.X_train[:cut], data.y_train[:cut]
@@ -211,6 +216,7 @@ def main(argv=None):
     metrics = {
         "dataset": str(path),
         "dataset_created": data.info["created"],
+        **({"groupes_retires": args.sans} if args.sans else {}),
         "n_samples": {"fit": cut, "validation": n_train - cut, "train": n_train, "test": len(data.y_test)},
         "selected_model": best["model"],
         "selected_params": model.get_params(),

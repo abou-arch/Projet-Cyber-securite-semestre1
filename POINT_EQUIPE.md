@@ -1,7 +1,7 @@
 # Point d'équipe du 22/12
 
 Tout le travail est maintenant sur `main` : la branche `Abou`, la branche `phase4` de Bryce et
-les ajouts du jour. Les 83 tests passent. La liste détaillée des cases reste dans
+les ajouts du jour. Les 88 tests passent. La liste détaillée des cases reste dans
 [AVANCEMENT.md](AVANCEMENT.md).
 
 ## Pour repartir sur la même base
@@ -88,13 +88,13 @@ Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et
 ## Ce qu'il reste à faire
 
 **Abou**
-- [ ] Préparer le jeu sain / malveillant et l'extraction des features en JavaScript ([DETECTEUR.md](DETECTEUR.md))
+- [ ] Extraire les features d'un `.exe` en JavaScript ([DETECTEUR.md](DETECTEUR.md))
 - [ ] Compléter « [Program], [defense date] » sur la diapositive 1 (dans `rapport/soutenance/build_pptx.py`)
 - [ ] Section 9 (conclusion) et assemblage du rapport
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages)
 
 **Bryce**
-- [ ] Entraîner le détecteur sain / malveillant ([DETECTEUR.md](DETECTEUR.md)), quand Abou aura préparé les données
+- [ ] Entraîner le détecteur sain / malveillant (commandes dans [DETECTEUR.md](DETECTEUR.md))
 - [ ] Relire la section 6 de Kenneth (relecture croisée)
 - [ ] Section 7 (discussion) avec Kenneth, à partir de `rapport/apports_B_discussion.md`
 - [ ] Préparer l'oral des diapositives 5 à 8 avec les notes du PowerPoint

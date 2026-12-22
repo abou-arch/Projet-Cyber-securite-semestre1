@@ -63,6 +63,8 @@ def main(argv=None):
     parser.add_argument("--model", type=Path, default=None, help="défaut : le modèle final")
     parser.add_argument("--familles", nargs="+", help="noms des classes (défaut : familles du jeu préparé)")
     parser.add_argument("--out", type=Path, default=ROOT / "extension" / "data" / "model.json")
+    parser.add_argument("--seuil", type=float, default=core.DEFAULT_THRESHOLD,
+                        help="seuil de décision écrit dans le JSON (détecteur : donné par train_detector)")
     args = parser.parse_args(argv)
     dataset = find_dataset()
     model = joblib.load(args.model or core.default_model_path())
@@ -73,7 +75,7 @@ def main(argv=None):
         index = load_index(dataset)
     except FileNotFoundError:
         index = None
-    write_json(args.out, export_model(model, labels, ember.feature_names(), index))
+    write_json(args.out, export_model(model, labels, ember.feature_names(), index, args.seuil))
     samples = [json.loads(line) for line in core.FAMOUS.read_text(encoding="utf-8").splitlines() if line.strip()]
     write_json(args.out.parent / "samples.json", samples)
 
