@@ -28,6 +28,7 @@ rechargement de l'extension dans `chrome://extensions`.
 | `panel.html`, `panel.css`, `panel.js` | l'interface |
 | `core/vectorize.js` | ligne de features → 2 568 valeurs (portage de `ember_features.py`) |
 | `core/model.js` | probabilités et explication SHAP |
+| `core/pe.js`, `core/extract.js`, `core/tables.js` | features d'un `.exe`, pour la version 2 (pas encore branché sur le panneau) |
 | `core/input.js` | lecture du fichier déposé, refus des binaires |
 | `data/` | modèle et exemples, écrits par `python -m scripts.export_extension` |
 

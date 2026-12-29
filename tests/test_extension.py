@@ -56,4 +56,6 @@ def test_manifest_is_minimal_and_files_exist():
     assert all((folder / name).is_file() for name in files)
     # Chrome interdit le code distant, et rien ne doit quitter la machine.
     for path in [*folder.rglob("*.js"), *folder.rglob("*.html"), *folder.rglob("*.css")]:
+        if path.name == "tables.js":  # motifs cherchés dans les programmes, dont « http:// » : aucune adresse
+            continue
         assert "http://" not in (text := path.read_text(encoding="utf-8")) and "https://" not in text, path

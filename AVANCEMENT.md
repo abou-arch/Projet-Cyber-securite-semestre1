@@ -78,7 +78,7 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
 - [x] Conclusions des notebooks 01 et 02 rédigées (cellules « À compléter »)
 - [x] Modèle de diapositives commun choisi (style sobre, Space Grotesk + Inter) et diapositives 1 à 8
       préparées, avec les notes d'oral : présentation Slides sur claude.ai (lien privé, à partager à B et C)
-- [ ] Diapositive 1 : compléter « [Formation] — [date de soutenance] » ; relire les notes d'oral
+- [ ] Relire les notes d'oral (la ligne « formation — date » de la diapositive 1 a été retirée)
 - [x] Palette commune des figures (violets, ors, beiges, gris) dans `malware_family/figures.py`,
       appliquée aux scripts de B et C et aux notebooks
 - [ ] Régénérer les figures `A_` avec la nouvelle palette (notebooks 01 et 02 : *Restart Kernel and
@@ -232,7 +232,7 @@ référence choisie par A (fond noir, cartes à bord fin), graphiques dans la pa
    `python -m scripts.evaluate`, puis `python -m scripts.export_demo` ; pousser `results/` et
    `docs/data/demo.json`. Les figures `B_` et `C_` sortiront dans la nouvelle palette.
 3. **A** : régénérer les figures `A_` (notebooks 01 et 02) et les mettre dans les diapositives 4, 6, 7
-   et 8 ; compléter la diapositive 1 ; ajouter C comme relecteur de la PR #3.
+   et 8 ; ajouter C comme relecteur de la PR #3.
 4. **B** : sections 4 et 5 avec les chiffres de `results/metrics.json` et `results/evaluation.json` ;
    choisir avec A le seuil « inconnu » de la démo.
 5. **C** : interprétation dans le notebook 04 ; sections 6 et 7 ; diapositives 13 à 15.

@@ -127,6 +127,22 @@ Les modèles ne sont pas dans Git : envoie les deux `.joblib` à Abou.
 Kenneth, relis aussi la section 6.4 : le calcul SHAP était faux et je l'ai refait (voir
 [POINT_EQUIPE.md](POINT_EQUIPE.md)).
 
+## Étape 5 : l'extraction en JavaScript (Abou)
+
+`extension/core/extract.js` lit un programme et calcule les mêmes features que l'extracteur Python
+d'EMBER2024, sans l'exécuter. Il laisse deux groupes à zéro, `authenticode` et `pefilewarnings` :
+l'extension devra donc utiliser des modèles entraînés avec `--sans pefilewarnings authenticode`
+(étape 4). Si Kenneth montre qu'on y perd trop, il faudra les ajouter.
+
+Vérification sur des programmes sains déjà présents sur le PC (demande Node.js, le dossier
+`EMBER2024/` et `python -m pip install pefile`) :
+
+```bash
+python -m scripts.verifier_extraction C:/Windows/SysWOW64 --nombre 60 --max-mo 1
+```
+
+Résultat : 190 programmes sur 190 identiques, et 990 copies volontairement abîmées sur 990.
+
 ## Règles
 
 - Aucun malware réel, ni téléchargé ni exécuté. Les entraînements n'utilisent que les features

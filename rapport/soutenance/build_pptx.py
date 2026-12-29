@@ -144,7 +144,6 @@ text(s, 0.7, 2.4, 11.5, 1.8, "Which malware family is this file?", size=54, colo
 text(s, 0.7, 3.75, 11.5, 0.6, "Sorting Windows malware into families from static features (EMBER2024)",
      size=22, color=ONDARK)
 text(s, 0.7, 5.2, 11.5, 0.5, "Abou · Bryce · Kenneth", size=22, color=LIGHT, bold=True)
-text(s, 0.7, 5.7, 11.5, 0.4, "[Program], [defense date]", size=16, color=ONDARK)
 notes(s, "Hello, we are Abou, Bryce and Kenneth. Our project asks a simple question: when we have a malicious "
          "Windows file, can a model tell which family it belongs to, just from features extracted from the file? "
          "I'll present the problem and the data, Bryce the model and its results, and Kenneth what the model looks at.")

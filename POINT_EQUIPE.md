@@ -88,8 +88,8 @@ Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et
 ## Ce qu'il reste à faire
 
 **Abou**
-- [ ] Extraire les features d'un `.exe` en JavaScript ([DETECTEUR.md](DETECTEUR.md))
-- [ ] Compléter « [Program], [defense date] » sur la diapositive 1 (dans `rapport/soutenance/build_pptx.py`)
+- [x] Extraire les features d'un `.exe` en JavaScript ([DETECTEUR.md](DETECTEUR.md))
+- [ ] Brancher l'extraction et le détecteur dans l'extension, quand Bryce aura livré ses modèles
 - [ ] Section 9 (conclusion) et assemblage du rapport
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages)
 
