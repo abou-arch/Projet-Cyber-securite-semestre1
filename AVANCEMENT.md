@@ -153,7 +153,7 @@ vient de son calcul (relancée sur le PC d'Abou, elle manque de mémoire).
 
 ## Ensemble
 
-- [ ] Section 9 (conclusion) : une réponse par question (performance, robustesse, interprétation)
+- [x] Section 9 (conclusion) : une réponse par question, démo, limites et perspectives : **à relire par Bryce et Kenneth**
 - [ ] Relecture croisée : A relit B, B relit C, C relit A
 - [ ] Tous les chiffres du rapport et des diapositives viennent de `results/` (même modèle final)
 - [ ] Une répétition complète et chronométrée, avec la démo

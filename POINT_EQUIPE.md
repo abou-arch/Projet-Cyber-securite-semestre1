@@ -90,7 +90,8 @@ Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et
 **Abou**
 - [x] Extraire les features d'un `.exe` en JavaScript ([DETECTEUR.md](DETECTEUR.md))
 - [ ] Brancher l'extraction et le détecteur dans l'extension, quand Bryce aura livré les deux modèles de l'étape 4
-- [ ] Section 9 (conclusion) et assemblage du rapport
+- [x] Section 9 (conclusion), à relire par Bryce et Kenneth
+- [ ] Assemblage du rapport, quand la section 7 sera rédigée
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages)
 
 **Bryce**
@@ -98,7 +99,9 @@ Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et
 - [ ] Réentraîner les deux modèles sans `pefilewarnings` ni `authenticode` ([DETECTEUR.md](DETECTEUR.md), étape 4)
 - [ ] Choisir le seuil du détecteur et le justifier en une demi-page
 - [ ] Relire la section 6 de Kenneth (relecture croisée)
-- [ ] Section 7 (discussion) avec Kenneth, à partir de `rapport/apports_B_discussion.md`
+- [ ] Section 7 (discussion) avec Kenneth, à partir de `rapport/apports_B_discussion.md`. Attention, ce
+  fichier dit que le seuil de rejet n'a pas été testé sur d'autres familles : c'est fait depuis (section 5.7)
+- [ ] Relire la fin de la section 5.7 : Abou y a ajouté la mesure sur 41 autres familles
 - [ ] Préparer l'oral des diapositives 5 à 8 avec les notes du PowerPoint
 
 **Kenneth**

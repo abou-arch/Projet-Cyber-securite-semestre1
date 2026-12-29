@@ -15,7 +15,7 @@ git. A assemble le tout à la fin.
 | 6. Importance des features | `06_importance.md` | C | plan proposé |
 | 7. Discussion et limites | `07_discussion.md` | C, avec B | points à développer |
 | 8. Éthique et sécurité | `08_ethique_securite.md` | A | premier jet |
-| 9. Conclusion | `09_conclusion.md` | A, B et C | à rédiger à la fin |
+| 9. Conclusion | `09_conclusion.md` | A, B et C | premier jet (A), à relire par B et C |
 | Bibliographie | `bibliographie.md` | tous (A relit) | à compléter |
 | Soutenance (trame des diapositives) | `diapositives.md` | A coordonne, chacun sa partie | trame prête |
 

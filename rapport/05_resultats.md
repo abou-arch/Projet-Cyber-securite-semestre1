@@ -329,7 +329,8 @@ Avec un **seuil de 0,9**, le modèle répond pour 97,2 % des fichiers et se trom
 (environ 1 % d'erreurs au lieu de 1,8 %). C'est le seuil que nous proposons pour la démonstration. Ce
 mécanisme ne règle pas pour autant le problème du **monde fermé** (section 2.7) : un malware
 d'une autre famille peut recevoir une probabilité élevée pour l'une des 10 familles connues.
-Le seuil n'a pas été testé sur de tels fichiers.
+Nous l'avons mesuré sur 13 243 fichiers de 41 autres familles du test : 2 850 (21,5 %) passent sous
+le seuil de 0,9, et seulement 46 (0,35 %) sous 0,5 (`results/hesitants_par_famille.csv`).
 
 ## 5.8 Synthèse
 
