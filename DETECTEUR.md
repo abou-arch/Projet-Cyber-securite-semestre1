@@ -13,18 +13,34 @@ d'abord un **détecteur** (sain ou malveillant), et ne demander la famille que s
 
 ## Qui fait quoi
 
-| Étape | Qui | Résultat attendu |
-|---|---|---|
-| 1. Préparer le jeu sain / malveillant | Abou | `Win32_detecteur/`, même format que `Win32_top10/` |
-| 2. Entraîner le détecteur | **Bryce** | `models/detecteur.joblib` et `results/detecteur/metrics.json` |
-| 3. Mesurer ce que coûtent les features difficiles à porter | **Kenneth** | `results/detecteur/ablation.csv` et une recommandation |
-| 4. Réentraîner les deux modèles sur les features retenues | Bryce | deux `.joblib` |
-| 5. Extraire les features d'un `.exe` en JavaScript | Abou | mêmes valeurs que l'extracteur Python |
-| 6. Brancher le tout dans l'extension | Abou | version 2 |
+| Étape | Qui | Résultat attendu | État |
+|---|---|---|---|
+| 1. Préparer le jeu sain / malveillant | Abou | `Win32_detecteur/`, même format que `Win32_top10/` | fait |
+| 2. Entraîner le détecteur | **Bryce** | `models/detecteur.joblib` et `results/detecteur/metrics.json` | fait, manque la demi-page (seuil choisi) |
+| 3. Mesurer ce que coûtent les features difficiles à porter | **Kenneth** | `results/detecteur/ablation_*.csv` et une recommandation | familles : fait ; détecteur : à faire |
+| 4. Réentraîner les deux modèles sur les features retenues | Bryce | deux `.joblib` | **à faire, bloque l'étape 6** |
+| 5. Extraire les features d'un `.exe` en JavaScript | Abou | mêmes valeurs que l'extracteur Python | fait |
+| 6. Brancher le tout dans l'extension | Abou | version 2 | attend l'étape 4 |
 
 Les scripts des étapes 1 à 4 sont prêts. Bryce et Kenneth peuvent travailler en même temps : si le
-modèle de Bryce n'existe pas encore, le script de Kenneth prend un réglage par défaut. L'étape 5
-avance en parallèle.
+modèle de Bryce n'existe pas encore, le script de Kenneth prend un réglage par défaut.
+
+## Résultats reçus le 29 décembre
+
+Premier détecteur de Bryce, avec toutes les features, sur les 60 000 fichiers du test (AUC 0,996).
+Abou a recalculé les prédictions avec le modèle : mêmes chiffres.
+
+| Seuil | Malwares détectés | Fausses alertes |
+|---|---:|---:|
+| 0,657 (1 % visé) | 94,0 % | 1,06 % |
+| 0,976 (0,1 % visé) | 77,8 % | 0,02 % |
+
+**Ce modèle ne va pas dans l'extension.** Elle laisse `pefilewarnings` et `authenticode` à zéro. Sans
+réentraînement, les fausses alertes passent alors de 1,06 % à 2,86 % et la détection de 94,0 % à
+92,5 % (seuil 0,657). D'où l'étape 4.
+
+Pour les familles, retirer ces deux groupes ne coûte presque rien : F1 macro 0,914 au lieu de 0,915
+(`results/detecteur/ablation_familles.csv`).
 
 ## Avant de commencer
 
@@ -114,14 +130,14 @@ changer.
 
 ## Étape 4 : les deux modèles définitifs (Bryce)
 
-Exemple si Kenneth recommande de retirer `pefilewarnings` et `authenticode` :
+Sans les deux groupes que l'extension ne calcule pas :
 
 ```bash
-python -m scripts.train_detector --sans pefilewarnings authenticode
+python -m scripts.train_detector --sans pefilewarnings authenticode --model models/detecteur_portable.joblib --results-dir results/detecteur_portable
 python -m scripts.train --candidates hgb_lr0.1_leaves31 hgb_lr0.05_leaves63 --sans pefilewarnings authenticode --model models/familles_portable.joblib --results-dir results/familles_portable
 ```
 
-La deuxième commande écrit à côté du modèle final : `models/best_model.joblib` ne change pas.
+Les deux commandes écrivent à côté des modèles existants, qui ne changent pas.
 Les modèles ne sont pas dans Git : envoie les deux `.joblib` à Abou.
 
 Kenneth, relis aussi la section 6.4 : le calcul SHAP était faux et je l'ai refait (voir

@@ -89,18 +89,21 @@ Si la page ne charge pas le jour J, l'extension Chrome marche sans connexion, et
 
 **Abou**
 - [x] Extraire les features d'un `.exe` en JavaScript ([DETECTEUR.md](DETECTEUR.md))
-- [ ] Brancher l'extraction et le détecteur dans l'extension, quand Bryce aura livré ses modèles
+- [ ] Brancher l'extraction et le détecteur dans l'extension, quand Bryce aura livré les deux modèles de l'étape 4
 - [ ] Section 9 (conclusion) et assemblage du rapport
 - [ ] Faire servir GitHub Pages depuis `main` (Settings → Pages)
 
 **Bryce**
-- [ ] Entraîner le détecteur sain / malveillant (commandes dans [DETECTEUR.md](DETECTEUR.md))
+- [x] Entraîner le détecteur sain / malveillant : 94,0 % des malwares détectés, 1,06 % de fausses alertes
+- [ ] Réentraîner les deux modèles sans `pefilewarnings` ni `authenticode` ([DETECTEUR.md](DETECTEUR.md), étape 4)
+- [ ] Choisir le seuil du détecteur et le justifier en une demi-page
 - [ ] Relire la section 6 de Kenneth (relecture croisée)
 - [ ] Section 7 (discussion) avec Kenneth, à partir de `rapport/apports_B_discussion.md`
 - [ ] Préparer l'oral des diapositives 5 à 8 avec les notes du PowerPoint
 
 **Kenneth**
-- [ ] Mesurer ce que coûte le retrait des features difficiles à porter ([DETECTEUR.md](DETECTEUR.md))
+- [x] Coût du retrait des features difficiles à porter, pour les familles
+- [ ] Même mesure pour le détecteur : `python -m scripts.ablation_portable detecteur`
 - [ ] Relire la section 6.4 et la diapositive 10 après la correction SHAP
 - [ ] Relire la section 6 et les diapositives 13 à 15, corriger ce qui ne te convient pas
 - [ ] Remplir les cellules « À compléter » du notebook 04

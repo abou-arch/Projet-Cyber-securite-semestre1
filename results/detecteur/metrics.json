@@ -1,0 +1,74 @@
+{
+  "dataset": "C:\\ember2024\\processed\\Win32_detecteur",
+  "dataset_created": "2026-12-22T11:47:38+00:00",
+  "lignes_train": 100000,
+  "groupes_retires": [],
+  "reglage": "hgb_lr0.05_leaves63",
+  "essais": [
+    {
+      "reglage": "hgb_lr0.1_leaves31",
+      "secondes": 51,
+      "seuils": {
+        "fa_1%": 0.6784040120735751,
+        "fa_0.1%": 0.9626213920644282
+      },
+      "validation": {
+        "auc": 0.9946601647981048,
+        "fa_1%": {
+          "seuil": 0.6784040120735751,
+          "detection": 0.9237829209896249,
+          "fausses_alertes": 0.009890403635391606
+        },
+        "fa_0.1%": {
+          "seuil": 0.9626213920644282,
+          "detection": 0.777733439744613,
+          "fausses_alertes": 0.0009355787222667736
+        }
+      }
+    },
+    {
+      "reglage": "hgb_lr0.05_leaves63",
+      "secondes": 121,
+      "seuils": {
+        "fa_1%": 0.6570315861179569,
+        "fa_0.1%": 0.9761931646789188
+      },
+      "validation": {
+        "auc": 0.9950808249988853,
+        "fa_1%": {
+          "seuil": 0.6570315861179569,
+          "detection": 0.931364724660814,
+          "fausses_alertes": 0.009890403635391606
+        },
+        "fa_0.1%": {
+          "seuil": 0.9761931646789188,
+          "detection": 0.7678903963820165,
+          "fausses_alertes": 0.0009355787222667736
+        }
+      }
+    }
+  ],
+  "test": {
+    "auc": 0.9963816977777776,
+    "fa_1%": {
+      "seuil": 0.6570315861179569,
+      "detection": 0.9397666666666666,
+      "fausses_alertes": 0.0106
+    },
+    "fa_0.1%": {
+      "seuil": 0.9761931646789188,
+      "detection": 0.7783666666666667,
+      "fausses_alertes": 0.00016666666666666666
+    }
+  },
+  "categorical_features": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    701,
+    702
+  ],
+  "sklearn_version": "1.9.1"
+}
