@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
   statiques : taille, entropie, sections, imports, date écrite dans l'en-tête, détections.
   Le modèle reconnaît les cinq.
 - **Le PowerPoint de soutenance est en anglais.** [rapport/soutenance_EN.pptx](rapport/soutenance_EN.pptx),
-  14 diapositives avec les notes d'oral. Il s'ouvre dans PowerPoint (F5 pour présenter). Pour le
+  15 diapositives avec les notes d'oral. Il s'ouvre dans PowerPoint (F5 pour présenter). Pour le
   reconstruire après un changement de résultats : README § 6.8.
 - **Une erreur corrigée dans les explications SHAP.** Le paquet `shap` décalait les colonnes de notre
   modèle : les features affichées n'étaient pas toujours les bonnes. L'indice « password » de Berbew
@@ -68,7 +68,8 @@ python -m pip install -r requirements.txt
 | 9 et 10 | ce que regarde le modèle, un indice par famille | Kenneth |
 | 11 | démo : 5 malwares célèbres que le modèle reconnaît | Abou (Bryce aux commandes) |
 | 12 | démo : WannaCry, Emotet, LockBit… que le modèle n'a jamais vus | Abou |
-| 13 et 14 | limites et conclusion | tous |
+| 13 | de la démo à un vrai outil : lire un `.exe`, détecteur, famille (ajoutée le 29/12) | Abou |
+| 14 et 15 | limites et conclusion | tous |
 
 ## Scénario de démo (2 minutes)
 

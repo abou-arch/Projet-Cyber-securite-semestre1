@@ -547,7 +547,7 @@ Les deux démos les chargent d'un clic : le bouton « Malwares célèbres » de 
 Streamlit (page « Analyser une ligne de features », puis le choix du malware par son nom) et les
 trois rangées de boutons de la page statique (connus du modèle / hors des 10 / signalés inconnus).
 
-**Présentation en anglais.** `rapport/soutenance_EN.pptx` (14 diapositives, notes d'oral
+**Présentation en anglais.** `rapport/soutenance_EN.pptx` (15 diapositives, notes d'oral
 comprises) se reconstruit à partir des résultats :
 
 ```bash

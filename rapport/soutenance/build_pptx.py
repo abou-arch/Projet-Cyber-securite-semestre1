@@ -35,7 +35,7 @@ VIOLET = RGBColor(0x7B, 0x5B, 0xC4)
 GOLD = RGBColor(0xC9, 0xA2, 0x27)
 WHITE = RGBColor(0xFD, 0xFD, 0xFB)
 HEAD = BODY = "Calibri"
-TOTAL = 14
+TOTAL = 15
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -375,7 +375,37 @@ notes(s, "These are some of the most famous malware families ever: WannaCry, Emo
          "under it, such as an Emotet sample at 0.41. We picked them on purpose, and they are rare: 46 files "
          "out of 13,243 from famous families. A real tool would need a better way to say unknown.")
 
-# 13. Limits
+# 13. From the demo to a real tool
+detector = json.loads((R / "detecteur" / "metrics.json").read_text(encoding="utf-8"))["test"]["fa_1%"]
+caught, alarms = f"{100 * detector['detection']:.0f}%", f"{100 * detector['fausses_alertes']:.0f}%"
+s = new_slide(ALT)
+title(s, "From the demo to a real tool: three steps", eyebrow="Next step")
+steps = [("1. Read the file", "Our code reads a Windows program in the browser and extracts its features. It never "
+          "runs the program.", "Written and tested"),
+         ("2. Is it malware?", f"A second model answers this first. It catches {caught} of malware, with about "
+          f"{alarms} false alarms.", "First version trained"),
+         ("3. Which family?", "The model we just showed. It already runs inside our Chrome extension, with no "
+          "server.", "Works today")]
+for i, (head, body, status) in enumerate(steps):
+    x = 0.7 + 4.15 * i
+    card(s, x, 2.0, 3.6, 3.1, head, body)
+    text(s, x + 0.3, 4.55, 3.0, 0.4, status, size=16, color=ACCENT, bold=True)
+    if i < 2:
+        rect(s, x + 3.7, 3.4, 0.35, 0.3, DARK, shape=MSO_SHAPE.RIGHT_ARROW)
+takeaway(s, 0.7, 5.6, 11.9, "The three steps are not connected yet: for now, the extension only accepts features and "
+         "refuses .exe files.")
+footer(s, n)
+notes(s, "What happens if you give our model a normal program? It still answers with a malware family, because it has "
+         "only ever seen malware. We tried it on 810 clean files, and it gave a malware name to 808 of them. "
+         "So a real tool needs three steps. First, read the program and extract its features, without running it. "
+         "We wrote this part in JavaScript and compared it with the original Python tool. "
+         f"Second, a detector that says clean or malware. Bryce trained a first version: on 60,000 test files, it "
+         f"catches {caught} of the malware and wrongly accuses about {alarms} of the clean files. "
+         "Third, the family model, which already runs in our Chrome extension. The three steps are not connected "
+         "yet. The detector must first be retrained without two groups of features that our browser code does not "
+         "compute.")
+
+# 14. Limits
 s = new_slide(LIGHT)
 title(s, "What our model cannot do", eyebrow="Limits")
 card(s, 0.7, 2.0, 3.8, 2.4, "Unknown families", "It only knows 10 families. A file from another family gets one "
@@ -390,7 +420,7 @@ notes(s, "Our model has limits. It only knows ten families, so a file from any o
          "header fields, an attacker who edits them could fool it. On the ethics side, we never handled real malware: "
          "the whole project works on features extracted by EMBER2024.")
 
-# 14. Conclusion
+# 15. Conclusion
 s = new_slide(DARK)
 title(s, "What we learned", color=LIGHT, eyebrow="Conclusion", eyebrow_color=SOFT)
 text(s, 0.7, 2.1, 11.9, 3.0, [

@@ -26,7 +26,7 @@ Légende : ✅ terminé · 🔶 en cours ou à reprendre · ⬜ pas commencé.
 | 1. Exploration, premiers modèles, outils | ✅ |
 | 2. Variantes, modèle final, importance | ✅ HistGradientBoosting retenu (F1 macro 0,917) ; calcul refait sur `Abou`, dans `results/` |
 | 3. Évaluation détaillée, interprétation | ✅ calculs dans `results/` ; interprétation dans les sections 5 (B) et 6 (C) |
-| 4. Rapport et soutenance | 🔶 sections 1 à 6 et 8 rédigées ; PowerPoint anglais `rapport/soutenance_EN.pptx` (14 diapositives) ; restent les sections 7 et 9, la relecture et la répétition |
+| 4. Rapport et soutenance | 🔶 sections 1 à 6 et 8 rédigées ; PowerPoint anglais `rapport/soutenance_EN.pptx` (15 diapositives) ; restent les sections 7 et 9, la relecture et la répétition |
 | 5. Interface web de démonstration | ✅ démo locale et page statique, avec 5 malwares célèbres (boutons) ; reste à servir GitHub Pages depuis `main` |
 
 ### Chiffres du calcul complet (`results/`, 18/11)
